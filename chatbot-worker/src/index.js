@@ -117,12 +117,14 @@ export default {
         })
       });
     } catch {
+      console.error('Gemini request failed before a response was received.');
       return jsonResponse({ error: 'Could not reach the AI service.' }, 502, origin);
     }
 
     const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
       const status = upstream.status === 429 ? 429 : 502;
+      console.error('Gemini API error:', upstream.status, result.error?.status || 'unknown');
       return jsonResponse({
         error: status === 429
           ? 'The assistant has reached its current free usage limit. Please try again later.'
@@ -134,7 +136,10 @@ export default {
       .map(part => typeof part.text === 'string' ? part.text : '')
       .join('')
       .trim();
-    if (!reply) return jsonResponse({ error: 'The AI service returned an empty answer.' }, 502, origin);
+    if (!reply) {
+      console.error('Gemini returned no text:', result.promptFeedback?.blockReason || result.candidates?.[0]?.finishReason || 'unknown');
+      return jsonResponse({ error: 'The AI service returned an empty answer.' }, 502, origin);
+    }
     return jsonResponse({ reply }, 200, origin);
   }
 };
