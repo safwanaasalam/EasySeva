@@ -787,19 +787,23 @@ async function chatbotSend(question) {
   messages.appendChild(thinking);
   messages.scrollTop = messages.scrollHeight;
 
+  const matchedService = chatbotFindService(clean);
+  const contextServices = matchedService ? [matchedService] : services;
   const guideContext = {
-    services: services.map(service => ({
+    services: contextServices.map(service => ({
       id: service.id,
       name: service.name,
       short: service.short,
-      what: service.what,
-      who: service.who,
-      where: service.where,
-      officialUrl: service.url,
-      secondaryUrl: service.secondaryLink?.url || null,
-      documents: service.docs.map(item => item[lang]),
-      steps: service.steps[lang],
-      feesAndTimeline: service.feesTime[lang]
+      ...(matchedService ? {
+        what: service.what,
+        who: service.who,
+        where: service.where,
+        officialUrl: service.url,
+        secondaryUrl: service.secondaryLink?.url || null,
+        documents: service.docs.map(item => item[lang]),
+        steps: service.steps[lang],
+        feesAndTimeline: service.feesTime[lang]
+      } : {})
     })),
     commonDocuments: t[lang].docs.map(doc => ({ name: doc.name, what: doc.what, where: doc.where, url: doc.url })),
     officialHelplines

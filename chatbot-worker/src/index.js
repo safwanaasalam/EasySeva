@@ -4,7 +4,7 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const MAX_MESSAGE_LENGTH = 1200;
-const MAX_CONTEXT_LENGTH = 24000;
+const MAX_CONTEXT_LENGTH = 18000;
 const MAX_HISTORY_ITEMS = 8;
 
 function jsonResponse(body, status, origin) {
@@ -53,7 +53,7 @@ export default {
     if (!origin || !ALLOWED_ORIGINS.has(origin)) return jsonResponse({ error: 'Origin not allowed.' }, 403, origin);
     if (!env.GEMINI_API_KEY) return jsonResponse({ error: 'The assistant is not configured yet.' }, 503, origin);
     const contentLength = Number(request.headers.get('Content-Length') || 0);
-    if (contentLength > 50000) return jsonResponse({ error: 'Request is too large.' }, 413, origin);
+    if (contentLength > 30000) return jsonResponse({ error: 'Request is too large.' }, 413, origin);
 
     let payload;
     try {
