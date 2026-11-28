@@ -581,6 +581,7 @@ $('#back-to-categories').addEventListener('click',()=>{
 const chatbotText = {
   en: {
     welcome: "Hello! I’m the EasySeva Assistant. Ask me about Kerala services, documents, eligibility, fees/timelines, or where to apply.",
+    capabilities: "I can guide you through the services in this site: certificates (income, caste/community, birth, death, marriage, residence), ration cards, pensions, scholarships, farmer welfare, Aadhaar, and address proof. Ask what documents you need, who can apply, how and where to apply, or typical fees and timelines. I can also point you to official portals and helplines. I’m an information guide, so I can’t submit applications or check a personal application status.",
     fallback: "I couldn't find a matching service in this guide. Try asking about Income Certificate, Caste Certificate, Birth Certificate (K-SMART), Residence Certificate, Ration Card, Pension (Sevana), Scholarships (e-Grantz), Farmer Welfare (KFWFB), Aadhaar, or Address Proof.",
     docsIntro: "Typical documents to prepare (confirm final requirements with the office):",
     where: "Where to apply", who: "Who can apply", about: "About this service", steps: "How to apply", fees: "Fees & processing time",
@@ -592,6 +593,7 @@ const chatbotText = {
   },
   ml: {
     welcome: "നമസ്കാരം! ഞാൻ EasySeva സഹായിയാണ്. കേരള സേവനങ്ങൾ, രേഖകൾ, യോഗ്യത, ഫീസ്/സമയപരിധി, എവിടെ അപേക്ഷിക്കണം എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.",
+    capabilities: "ഈ സൈറ്റിലെ സേവനങ്ങളെക്കുറിച്ച് ഞാൻ വഴികാട്ടാം: സർട്ടിഫിക്കറ്റുകൾ (വരുമാനം, ജാതി/സമുദായം, ജനനം, മരണം, വിവാഹം, താമസം), റേഷൻ കാർഡ്, പെൻഷൻ, സ്കോളർഷിപ്പ്, കർഷക ക്ഷേമം, ആധാർ, വിലാസ രേഖ. ആവശ്യമായ രേഖകൾ, ആർക്കാണ് അപേക്ഷിക്കാനാകുക, എങ്ങനെ/എവിടെ അപേക്ഷിക്കാം, സാധാരണ ഫീസ്, സമയപരിധി എന്നിവ ചോദിക്കാം. ഔദ്യോഗിക പോർട്ടലുകളും സഹായ നമ്പറുകളും കാണിച്ചുതരാം. ഞാൻ വിവരങ്ങൾ നൽകുന്ന വഴികാട്ടിയാണ്; അപേക്ഷ സമർപ്പിക്കാനോ വ്യക്തിഗത അപേക്ഷയുടെ സ്ഥിതി പരിശോധിക്കാനോ കഴിയില്ല.",
     fallback: "ഈ വഴികാട്ടിയിൽ നിങ്ങളുടെ ചോദ്യവുമായി പൊരുത്തപ്പെടുന്ന സേവനം കണ്ടെത്താനായില്ല. വരുമാന സർട്ടിഫിക്കറ്റ്, ജാതി സർട്ടിഫിക്കറ്റ്, ജനന സർട്ടിഫിക്കറ്റ് (K-SMART), താമസ സർട്ടിഫിക്കറ്റ്, റേഷൻ കാർഡ്, പെൻഷൻ (സേവന), സ്കോളർഷിപ്പ് (e-Grantz), കർഷക ക്ഷേമം (KFWFB), ആധാർ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.",
     docsIntro: "സാധാരണയായി കരുതേണ്ട രേഖകൾ (അന്തിമ പട്ടിക ഓഫീസിൽ ഉറപ്പാക്കുക):",
     where: "എവിടെ അപേക്ഷിക്കാം", who: "ആർക്കാണ് അപേക്ഷിക്കാനാകുക", about: "ഈ സേവനത്തെക്കുറിച്ച്", steps: "അപേക്ഷിക്കേണ്ട വിധം", fees: "ഫീസും നടപടിസമയവും",
@@ -656,7 +658,15 @@ function chatbotFindService(question) {
       ...Object.values(service.short),
       ...(service.keywords || [])
     ].filter(Boolean);
-    const score = terms.reduce((total, term) => total + (q.includes(String(term).toLocaleLowerCase()) ? 1 : 0), 0);
+    const score = terms.reduce((total, term) => {
+      const normalized = String(term).toLocaleLowerCase().trim();
+      if (!normalized) return total;
+      // Match whole words for short English terms; retain phrase matching for names and Malayalam.
+      const matched = normalized.length <= 3 && /^[a-z0-9]+$/i.test(normalized)
+        ? new RegExp(`(^|[^a-z0-9])${normalized}([^a-z0-9]|$)`, 'i').test(q)
+        : q.includes(normalized);
+      return total + (matched ? 1 : 0);
+    }, 0);
     if (score > bestScore) {
       best = service;
       bestScore = score;
@@ -669,6 +679,9 @@ function chatbotAnswer(question) {
   const copy = chatbotText[lang];
   const q = question.toLocaleLowerCase();
   if (/^(hi|hello|hey|നമസ്കാരം|ഹായ്)\b/i.test(q)) return { text: copy.welcome };
+  if (/(what\s+(all\s+)?can\s+you\s+do|what\s+do\s+you\s+do|what\s+can\s+i\s+ask|what\s+services?\s+(do\s+you\s+)?(cover|support|have)|your\s+capabilities|help\s+me\s+with|എന്തെല്ലാം\s+ചെയ്യാം|എന്ത്\s+ചെയ്യാൻ\s+കഴിയും|എന്തൊക്കെ\s+സഹായം)/i.test(q)) {
+    return { text: copy.capabilities };
+  }
 
   const service = chatbotFindService(question);
   if (!service) {
