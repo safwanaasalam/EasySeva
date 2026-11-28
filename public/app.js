@@ -586,7 +586,7 @@ const chatbotText = {
     docsIntro: "Typical documents to prepare (confirm final requirements with the office):",
     where: "Where to apply", who: "Who can apply", about: "About this service", steps: "How to apply", fees: "Fees & processing time",
     link: "Open official portal",
-    disclaimer: "Guidance based on public Kerala portals. Confirm current rules with the official department.",
+    disclaimer: "If AI is enabled, messages go to Google Gemini's free tier and may be used to improve Google's products. Don't enter personal details. Confirm current rules with the official department.",
     suggestions: ["Income Certificate", "Birth Certificate", "Ration Card", "Where can I apply?"],
     placeholder: "Type your question...", title: "EasySeva Assistant", status: "Here to guide you",
     launcher: "Ask EasySeva", help: "You can also visit a nearby Akshaya centre for help."
@@ -598,7 +598,7 @@ const chatbotText = {
     docsIntro: "സാധാരണയായി കരുതേണ്ട രേഖകൾ (അന്തിമ പട്ടിക ഓഫീസിൽ ഉറപ്പാക്കുക):",
     where: "എവിടെ അപേക്ഷിക്കാം", who: "ആർക്കാണ് അപേക്ഷിക്കാനാകുക", about: "ഈ സേവനത്തെക്കുറിച്ച്", steps: "അപേക്ഷിക്കേണ്ട വിധം", fees: "ഫീസും നടപടിസമയവും",
     link: "ഔദ്യോഗിക പോർട്ടൽ തുറക്കുക",
-    disclaimer: "കേരള സർക്കാർ പോർട്ടലുകളെ അടിസ്ഥാനമാക്കിയുള്ള വഴികാട്ടി. നിലവിലെ ചട്ടങ്ങൾ ഔദ്യോഗിക വകുപ്പിനോട് ഉറപ്പാക്കുക.",
+    disclaimer: "AI പ്രവർത്തനക്ഷമമാക്കിയാൽ, ചോദ്യങ്ങൾ Google Gemini സൗജന്യ സേവനത്തിലേക്ക് അയയ്ക്കും; ഉൽപ്പന്നങ്ങൾ മെച്ചപ്പെടുത്താൻ Google അവ ഉപയോഗിച്ചേക്കാം. വ്യക്തിഗത വിവരങ്ങൾ നൽകരുത്. നിലവിലെ ചട്ടങ്ങൾ ഔദ്യോഗിക വകുപ്പിൽ ഉറപ്പാക്കുക.",
     suggestions: ["വരുമാന സർട്ടിഫിക്കറ്റ്", "ജനന സർട്ടിഫിക്കറ്റ്", "റേഷൻ കാർഡ്", "എവിടെ അപേക്ഷിക്കാം?"],
     placeholder: "നിങ്ങളുടെ ചോദ്യം എഴുതുക...", title: "EasySeva സഹായി", status: "സഹായിക്കാൻ ഇവിടെ",
     launcher: "EasySeva-യോട് ചോദിക്കൂ", help: "സഹായത്തിന് അടുത്തുള്ള അക്ഷയ കേന്ദ്രവും സന്ദർശിക്കാം."
@@ -761,9 +761,9 @@ $('#chatbot-close').addEventListener('click', () => {
   $('#chatbot-launcher').focus();
 });
 
-// Built-in bilingual assistant (works natively on static GitHub Pages hosting).
-// Optionally set CHATBOT_ENDPOINT to an external HTTPS serverless URL if you add an AI backend later.
-const CHATBOT_ENDPOINT = '';
+// Set this to the deployed Cloudflare Worker URL to enable Gemini answers.
+// Keep the Gemini API key in the Worker secret, never in this public file.
+const CHATBOT_ENDPOINT = 'https://easyseva-chatbot.easyseva-chatbot.workers.dev';
 const chatbotHistory = [];
 async function chatbotSend(question) {
   const clean = question.trim();
