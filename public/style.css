@@ -76,3 +76,55 @@
 .chatbot-form button{width:42px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:16px;cursor:pointer}
 .chatbot-disclaimer{margin:0;padding:0 13px 10px;background:#fff;color:#7a887e;font-size:9px;line-height:1.5}
 @media(max-width:767px){.chatbot{right:14px;bottom:14px}.chatbot-launcher{padding:13px 16px}.chatbot-panel{bottom:62px;width:min(360px,calc(100vw - 28px));height:min(540px,calc(100dvh - 95px))}}
+
+/* Readability: keep the palette, but enlarge supporting copy and strengthen muted text. */
+:root{--muted:#4f6259}
+.brand-word small{font-size:12px;color:#53665c}
+.primary-nav>a{font-size:15px;color:#42574d}
+.language-picker select{font-size:15px}
+.search-form input{font-size:16px}
+.search-form input::placeholder{color:#596b61}
+.search-hint,.hero-bottom{font-size:14px;color:#52675c}
+.service-note strong{font-size:15px}
+.service-note small{font-size:13px;color:#53665c}
+.visual-center{font-size:15px}
+.section-intro,.help-copy>p:not(.eyebrow){font-size:16px;color:#53665c}
+.text-link{font-size:15px}
+.service-card h3,.document-card h3{font-size:17px}
+.service-card p,.document-card p,.address-tip p,.demo-note{font-size:15px;color:#53665c}
+.document-card .doc-where{font-size:14px}
+.document-card a{font-size:14px}
+.address-tip strong{font-size:15px}
+.contact-intro{font-size:15px;color:#53665c}
+.contact-row strong{font-size:15px}
+.contact-row small{font-size:14px;color:#53665c}
+.contact-caution{font-size:13px;color:#53665c}
+.footer-main>p,.footer-top{font-size:14px}
+.footer-bottom{font-size:13px;color:#d0ded4}
+.detail-hero p,.detail-warning,.info-card p,.info-card ul,.info-card ol,.checklist-item{font-size:15px;color:#43574c}
+.checklist-label,.source-note{font-size:13px;color:#59685e}
+.fact-pair strong{font-size:14px}
+.fact-pair span{font-size:15px;color:#53665c}
+.category-card-copy>span{font-size:15px;color:#53665c}
+.category-card-copy small{font-size:13px;color:#45674b}
+.search-suggestions-label{font-size:13px;color:#53665c}
+.suggestion-item{font-size:15px}
+.suggestion-item small{font-size:13px;color:#53665c}
+.chatbot-heading strong{font-size:16px}
+.chatbot-heading small{font-size:13px;color:#53665c}
+.chatbot-message{font-size:15px}
+.chatbot-suggestions button{font-size:13px}
+.chatbot-form input{font-size:16px}
+.chatbot-disclaimer{font-size:12px;color:#53665c}
+@media(max-width:767px){
+  .hero-bottom{font-size:14px}
+  .service-note strong{font-size:13px}
+  .service-note small{font-size:12px}
+  .section-intro{font-size:15px}
+  .service-card h3,.document-card h3{font-size:16px}
+  .service-card p,.document-card p,.address-tip p,.demo-note{font-size:14px}
+  .document-card .doc-where,.document-card a{font-size:13px}
+  .category-card-copy>span{font-size:14px}
+  .detail-hero p,.detail-warning,.info-card p,.info-card ul,.info-card ol,.checklist-item{font-size:15px}
+  .suggestion-item{font-size:14px}
+}
