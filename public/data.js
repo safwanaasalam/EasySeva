@@ -1,0 +1,782 @@
+/* EasySeva — Bilingual Content, Services, Categories & Official Links */
+
+const translations = {
+  en: {
+    skip: 'Skip to content',
+    brandTag: 'Kerala Public Services Guide',
+    navHome: 'Home',
+    navServices: 'Services',
+    navDocuments: 'Document Guide',
+    navAbout: 'About',
+    languageLabel: 'Choose language',
+    heroEyebrow: 'Kerala Public Services Information Guide',
+    heroTitle: 'Government Services Made Simple for Everyone.',
+    heroSubtitle: 'Find the documents you need and learn how to apply, all in one place.',
+    searchLabel: 'Search services',
+    searchPlaceholder: 'What service are you looking for?',
+    searchButton: 'Search',
+    noLogin: 'No login required to browse the guide.',
+    visualTitle: 'How EasySeva works',
+    visualDocs: '1. Check required documents',
+    visualDocsSub: 'See what papers to prepare before visiting an office.',
+    visualCenter: '2. Follow the application steps',
+    visualCenterSub: 'Simple step-by-step instructions and timelines.',
+    visualWhere: '3. Apply on the official portal',
+    visualWhereSub: 'Open the verified Kerala government link or visit Akshaya.',
+    heroBottom: 'Quick guide for Kerala citizens',
+    focusDocs: 'Documents',
+    focusWhere: 'Official portals',
+    focusApply: 'How to apply',
+    categoryEyebrow: 'Browse by group',
+    categoryTitle: 'What do you need help with?',
+    categoryIntro: 'Select a category first, then pick a service to see its checklist and official portal.',
+    docsLink: 'See common documents',
+    noResults: 'No services match that search. Try another word.',
+    clearSearch: 'Clear search',
+    serviceNote: 'Information is based on Kerala government portals (e-District, K-SMART, Civil Supplies, Sevana, e-Grantz, KFWFB & Akshaya). Confirm current rules with the office before applying.',
+    guideEyebrow: 'Document Reference',
+    guideTitle: 'Common documents, simply explained',
+    guideIntro: 'Learn what these documents are and where you can apply for or update them.',
+    addressTipTitle: 'Note on address proof',
+    addressTip: 'Different offices accept different address proofs (such as Aadhaar, Ration Card, Voter ID, electricity/water bill, or a Local Body / Revenue Residence Certificate). Confirm which document is accepted before applying.',
+    aboutEyebrow: 'About EasySeva',
+    aboutTitle: 'An independent guide, not a government portal.',
+    aboutCopy: 'EasySeva helps people find official Kerala service portals, prepare documents, and check helpline numbers. Applications, approvals, rules, and fees are handled solely by the respective government department.',
+    browseServices: 'Browse services',
+    helpEyebrow: 'Support & Helplines',
+    helpTitle: 'Official help',
+    helpIntro: 'For application status or current rules, contact the department helpdesk or visit an Akshaya centre.',
+    edistrictHelp: 'Kerala e-District help desk',
+    rationHelp: 'Ration card help desk',
+    ksmartHelp: 'K-SMART local body portal',
+    ksmartSub: 'Birth, death, marriage & residence records',
+    akshayaHelp: 'Find an Akshaya centre',
+    officialPortal: 'Official Kerala portal',
+    contactCaution: 'EasySeva cannot submit applications or make decisions for the government.',
+    footerText: 'Kerala public services information guide.',
+    backTop: 'Back to top',
+    footerDisclaimer: 'Independent student guide · Not an official government website',
+    keralaGov: 'Government of Kerala',
+    backServices: 'Back to all services',
+    what: 'What is this service?',
+    who: 'Who can apply?',
+    docsNeeded: 'Typical documents needed',
+    docsWarning: 'Guide checklist — requirements can vary by sub-service or local verification. Confirm the final list on the official portal or at an Akshaya centre.',
+    getDocs: 'Where might I get these?',
+    applySteps: 'How to apply',
+    applyWhere: 'Where should I apply?',
+    officialSite: 'Official website',
+    openOfficial: 'Open official portal',
+    feesTime: 'Fees and processing time',
+    notVerified: 'Confirm current fees and processing times on the official portal.',
+    sourceVerified: 'Portal links and helpline details checked against official Kerala sources on 27 November 2026.',
+    printChecklist: 'Print checklist',
+    downloadChecklist: 'Download checklist',
+    checkedLabel: 'Collected',
+    checklistEmpty: 'No checklist items yet.',
+    visitAkshaya: 'Ask at a nearby Akshaya centre or the responsible local office if you need help.',
+    confirmCurrent: 'Confirm the current rules, required papers and available application method on the official portal.',
+    followInstructions: 'Follow the instructions published by the department or scheme.',
+    keepReceipt: 'Keep your application number or receipt so you can follow up.',
+    localHelp: 'If applying online is difficult, a nearby Akshaya centre can help scan documents, submit your application, and print your acknowledgement receipt.',
+    demoTitle: 'Note before applying',
+    demoText: 'EasySeva is an independent information guide, not an official application portal. Document needs, eligibility limits, and fees can change or depend on your request. Confirm the latest details on the official portal before applying.',
+    docWhereTitle: 'Need help applying?',
+    docOpen: 'Official portal',
+    feeTitle: 'Indicative fee & SLA timeline',
+    checklistHeading: 'Your document checklist',
+    noteChecked: 'Your checked items are saved only in this browser.',
+    serviceNotFoundTitle: 'Service not found',
+    serviceNotFoundText: 'We could not find that service page. Please go back to the categories and choose a service.',
+    docs: [
+      {
+        name: 'Aadhaar',
+        icon: 'bi-person-vcard',
+        what: 'A 12-digit identity number issued by UIDAI, used across Kerala portals for eKYC, pension DBT, and scholarship bank seeding.',
+        where: 'Use the official myAadhaar / UIDAI portal to update details online, check status, or locate an authorised Aadhaar Seva Kendra or Akshaya enrolment centre.',
+        url: 'https://uidai.gov.in/'
+      },
+      {
+        name: 'Ration Card',
+        icon: 'bi-card-list',
+        what: 'A household food-security card issued by the Kerala Civil Supplies Department (AAY, Priority/PHH, Non-Priority Subsidy, or Non-Priority).',
+        where: 'Apply for a new card, member addition/deletion, or address updates on the Civil Supplies e-Citizen portal, or visit an Akshaya centre or Taluk Supply Office.',
+        url: 'https://ecitizen.civilsupplieskerala.gov.in/index.php/c_login'
+      },
+      {
+        name: 'Birth Certificate',
+        icon: 'bi-file-earmark-person',
+        what: 'An official birth record registered with your Grama Panchayat, Municipality, or Corporation.',
+        where: 'Search and download registered certificates or apply for name addition/corrections on K-SMART (Kerala LSGD’s unified portal). Older Panchayat records may also appear on citizen.lsgkerala.gov.in.',
+        url: 'https://ksmart.lsgkerala.gov.in/'
+      },
+      {
+        name: 'Income Certificate',
+        icon: 'bi-file-earmark-text',
+        what: 'A certificate issued by the Village Officer / Tahsildar recording annual family income for scholarships, welfare pensions, and fee concessions.',
+        where: 'Apply online through the Kerala e-District portal or via a nearby Akshaya centre with Aadhaar, Ration Card, and income/land tax proof.',
+        url: 'https://edistrict.kerala.gov.in/'
+      },
+      {
+        name: 'Address Proof',
+        icon: 'bi-geo-alt',
+        what: 'Documents accepted to verify your current residence — commonly Aadhaar, Ration Card, Voter ID, utility bills (electricity/water), or a Residence Certificate.',
+        where: 'Ask the receiving office whether it needs a Revenue Residence Certificate (e-District) or a Local Body Residence Certificate (K-SMART).',
+        url: 'https://akshaya.kerala.gov.in/services'
+      }
+    ]
+  },
+  ml: {
+    skip: 'ഉള്ളടക്കത്തിലേക്ക് പോകുക',
+    brandTag: 'കേരള പൊതുസേവന വഴികാട്ടി',
+    navHome: 'ഹോം',
+    navServices: 'സേവനങ്ങൾ',
+    navDocuments: 'രേഖാ വഴികാട്ടി',
+    navAbout: 'ഞങ്ങളെക്കുറിച്ച്',
+    languageLabel: 'ഭാഷ തിരഞ്ഞെടുക്കുക',
+    heroEyebrow: 'കേരള സർക്കാർ സേവന വിവര വഴികാട്ടി',
+    heroTitle: 'സർക്കാർ സേവനങ്ങൾ ഇനി എല്ലാവർക്കും എളുപ്പം.',
+    heroSubtitle: 'ആവശ്യമായ രേഖകൾ കണ്ടെത്തുകയും അപേക്ഷിക്കേണ്ട വിധം അറിയുകയും ചെയ്യാം.',
+    searchLabel: 'സേവനങ്ങൾ തിരയുക',
+    searchPlaceholder: 'ഏത് സേവനമാണ് അന്വേഷിക്കുന്നത്?',
+    searchButton: 'തിരയുക',
+    noLogin: 'ഈ വഴികാട്ടി വായിക്കാൻ ലോഗിൻ വേണ്ട.',
+    visualTitle: 'EasySeva ഉപയോഗിക്കുന്ന വിധം',
+    visualDocs: '1. ആവശ്യമായ രേഖകൾ പരിശോധിക്കുക',
+    visualDocsSub: 'ഓഫീസിൽ പോകുന്നതിന് മുമ്പ് വേണ്ട രേഖകൾ തയ്യാറാക്കാം.',
+    visualCenter: '2. അപേക്ഷാ ഘട്ടങ്ങൾ മനസ്സിലാക്കുക',
+    visualCenterSub: 'ലളിതമായ നിർദ്ദേശങ്ങളും സാധാരണ സമയപരിധിയും.',
+    visualWhere: '3. ഔദ്യോഗിക പോർട്ടലിൽ അപേക്ഷിക്കുക',
+    visualWhereSub: 'കേരള സർക്കാരിന്റെ ഔദ്യോഗിക ലിങ്കോ അക്ഷയ കേന്ദ്രമോ ഉപയോഗിക്കാം.',
+    heroBottom: 'കേരളീയർക്കുള്ള ലളിതമായ സേവന വഴികാട്ടി',
+    focusDocs: 'രേഖകൾ',
+    focusWhere: 'ഔദ്യോഗിക പോർട്ടൽ',
+    focusApply: 'അപേക്ഷാ വിധം',
+    categoryEyebrow: 'വിഭാഗം തിരഞ്ഞെടുക്കുക',
+    categoryTitle: 'എന്ത് സഹായമാണ് വേണ്ടത്?',
+    categoryIntro: 'ആദ്യം ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക, തുടർന്ന് ആവശ്യമായ സേവനം തുറക്കുക.',
+    docsLink: 'സാധാരണ രേഖകൾ കാണുക',
+    noResults: 'ഈ തിരയലിന് സേവനങ്ങളൊന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കുക.',
+    clearSearch: 'തിരയൽ മായ്ക്കുക',
+    serviceNote: 'കേരള സർക്കാരിന്റെ ഔദ്യോഗിക പോർട്ടലുകളിലെ (e-District, K-SMART, സിവിൽ സപ്ലൈസ്, സേവന, e-Grantz, KFWFB, അക്ഷയ) വിവരങ്ങൾ അടിസ്ഥാനമാക്കിയുള്ള വഴികാട്ടിയാണിത്. അപേക്ഷിക്കുന്നതിന് മുമ്പ് നിലവിലെ ചട്ടങ്ങൾ ഉറപ്പാക്കുക.',
+    guideEyebrow: 'രേഖാ വിവരങ്ങൾ',
+    guideTitle: 'സാധാരണ രേഖകൾ ലളിതമായി',
+    guideIntro: 'ഈ രേഖകൾ എന്താണെന്നും എവിടെനിന്ന് ലഭിക്കുമെന്നും അറിയൂ.',
+    addressTipTitle: 'വിലാസ തെളിവിനെക്കുറിച്ച് ഒരു കുറിപ്പ്',
+    addressTip: 'ഓരോ ഓഫീസും സ്വീകരിക്കുന്ന വിലാസ രേഖകൾ വ്യത്യസ്തമാകാം (ആധാർ, റേഷൻ കാർഡ്, വോട്ടർ ഐഡി, കറന്റ്/വാട്ടർ ബിൽ, താമസ സർട്ടിഫിക്കറ്റ് തുടങ്ങിയവ). അപേക്ഷിക്കുന്നതിന് മുമ്പ് സ്വീകരിക്കുന്ന രേഖ ഉറപ്പാക്കുക.',
+    aboutEyebrow: 'EasySeva-യെക്കുറിച്ച്',
+    aboutTitle: 'സഹായക വഴികാട്ടി; സർക്കാർ പോർട്ടൽ അല്ല.',
+    aboutCopy: 'കേരളത്തിലെ ഔദ്യോഗിക സേവന പോർട്ടലുകളും വേണ്ട രേഖകളും സഹായ നമ്പറുകളും കണ്ടെത്താൻ EasySeva സഹായിക്കുന്നു. അപേക്ഷ, അനുമതി, ചട്ടങ്ങൾ, ഫീസ് എന്നിവ ബന്ധപ്പെട്ട സർക്കാർ വകുപ്പിന്റെ ചുമതലയാണ്.',
+    browseServices: 'സേവനങ്ങൾ കാണുക',
+    helpEyebrow: 'സഹായവും ഹെൽപ്‌ലൈനുകളും',
+    helpTitle: 'ഔദ്യോഗിക സഹായം',
+    helpIntro: 'നിലവിലെ ആവശ്യങ്ങൾക്കും അപേക്ഷാ സഹായത്തിനും ബന്ധപ്പെട്ട വകുപ്പിനെ ബന്ധപ്പെടുക അല്ലെങ്കിൽ അക്ഷയ കേന്ദ്രം സന്ദർശിക്കുക.',
+    edistrictHelp: 'കേരള ഇ-ഡിസ്ട്രിക്ട് സഹായകേന്ദ്രം',
+    rationHelp: 'റേഷൻ കാർഡ് സഹായകേന്ദ്രം',
+    ksmartHelp: 'K-SMART തദ്ദേശ പോർട്ടൽ',
+    ksmartSub: 'ജനന, മരണ, വിവാഹ, താമസ രേഖകൾ',
+    akshayaHelp: 'അക്ഷയ കേന്ദ്രം കണ്ടെത്തുക',
+    officialPortal: 'കേരളത്തിന്റെ ഔദ്യോഗിക പോർട്ടൽ',
+    contactCaution: 'സർക്കാരിലേക്ക് അപേക്ഷ സമർപ്പിക്കാനോ തീരുമാനമെടുക്കാനോ EasySeva-യ്ക്ക് കഴിയില്ല.',
+    footerText: 'കേരള പൊതുസേവന വിവര വഴികാട്ടി.',
+    backTop: 'മുകളിലേക്ക്',
+    footerDisclaimer: 'സ്വതന്ത്ര വിവര വഴികാട്ടി · ഔദ്യോഗിക സർക്കാർ വെബ്സൈറ്റ് അല്ല',
+    keralaGov: 'കേരള സർക്കാർ',
+    backServices: 'എല്ലാ സേവനങ്ങളിലേക്കും മടങ്ങുക',
+    what: 'ഈ സേവനം എന്താണ്?',
+    who: 'ആർക്കാണ് അപേക്ഷിക്കാനാകുക?',
+    docsNeeded: 'സാധാരണയായി ആവശ്യമായ രേഖകൾ',
+    docsWarning: 'വഴികാട്ടി ചെക്ക്ലിസ്റ്റ് — അപേക്ഷയുടെ തരം അനുസരിച്ച് രേഖകളിൽ മാറ്റമുണ്ടാകാം. ഔദ്യോഗിക പോർട്ടലിലോ അക്ഷയ കേന്ദ്രത്തിലോ അവസാന പട്ടിക ഉറപ്പാക്കുക.',
+    getDocs: 'ഇവ എവിടെനിന്ന് ലഭിക്കും?',
+    applySteps: 'എങ്ങനെ അപേക്ഷിക്കാം',
+    applyWhere: 'എവിടെയാണ് അപേക്ഷിക്കേണ്ടത്?',
+    officialSite: 'ഔദ്യോഗിക വെബ്സൈറ്റ്',
+    openOfficial: 'ഔദ്യോഗിക പോർട്ടൽ തുറക്കുക',
+    feesTime: 'ഫീസും നടപടിസമയവും',
+    notVerified: 'നിലവിലെ ഫീസും സമയപരിധിയും ഔദ്യോഗിക പോർട്ടലിൽ ഉറപ്പാക്കുക.',
+    sourceVerified: '2026 നവംബർ 27-ന് കേരളത്തിന്റെ ഔദ്യോഗിക സ്രോതസ്സുകളുമായി പോർട്ടൽ ലിങ്കുകളും സഹായ നമ്പറുകളും പരിശോധിച്ചു.',
+    printChecklist: 'ചെക്ക്ലിസ്റ്റ് അച്ചടിക്കുക',
+    downloadChecklist: 'ചെക്ക്ലിസ്റ്റ് ഡൗൺലോഡ് ചെയ്യുക',
+    checkedLabel: 'ശേഖരിച്ചു',
+    checklistEmpty: 'ചെക്ക്ലിസ്റ്റിൽ ഇനങ്ങളൊന്നുമില്ല.',
+    visitAkshaya: 'സഹായം വേണമെങ്കിൽ അക്ഷയ കേന്ദ്രത്തിലോ ബന്ധപ്പെട്ട പ്രാദേശിക ഓഫീസിലോ ചോദിക്കുക.',
+    confirmCurrent: 'ഔദ്യോഗിക പോർട്ടലിൽ നിലവിലെ ചട്ടങ്ങളും ആവശ്യമായ രേഖകളും അപേക്ഷാമാർഗവും ഉറപ്പാക്കുക.',
+    followInstructions: 'വകുപ്പോ പദ്ധതിയോ പ്രസിദ്ധീകരിച്ച നിർദ്ദേശങ്ങൾ പാലിക്കുക.',
+    keepReceipt: 'തുടർനടപടിക്കായി അപേക്ഷാ നമ്പറോ രസീതോ സൂക്ഷിക്കുക.',
+    localHelp: 'ഓൺലൈനായി അപേക്ഷിക്കാൻ ബുദ്ധിമുട്ടുണ്ടെങ്കിൽ, രേഖകൾ സ്കാൻ ചെയ്യാനും അപേക്ഷ സമർപ്പിക്കാനും രസീത് പ്രിന്റ് ചെയ്യാനും അടുത്തുള്ള അക്ഷയ കേന്ദ്രത്തിന്റെ സഹായം തേടാം.',
+    demoTitle: 'അപേക്ഷിക്കുന്നതിന് മുമ്പ് ശ്രദ്ധിക്കുക',
+    demoText: 'EasySeva ഒരു സ്വതന്ത്ര വിവര വഴികാട്ടിയാണ്; ഔദ്യോഗിക അപേക്ഷാ പോർട്ടലല്ല. രേഖകളും യോഗ്യതയും ഫീസും നിങ്ങളുടെ അപേക്ഷയെ ആശ്രയിച്ച് മാറാം. ഔദ്യോഗിക പോർട്ടലിലോ ബന്ധപ്പെട്ട ഓഫീസിലോ ഏറ്റവും പുതിയ വിവരങ്ങൾ ഉറപ്പാക്കുക.',
+    docWhereTitle: 'അപേക്ഷിക്കാൻ സഹായം വേണോ?',
+    docOpen: 'ഔദ്യോഗിക പോർട്ടൽ',
+    feeTitle: 'സൂചനാ ഫീസും സമയപരിധിയും',
+    checklistHeading: 'നിങ്ങളുടെ രേഖാ ചെക്ക്ലിസ്റ്റ്',
+    noteChecked: 'തിരഞ്ഞെടുത്തവ ഈ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കും.',
+    serviceNotFoundTitle: 'സേവനം കണ്ടെത്തിയില്ല',
+    serviceNotFoundText: 'ഈ സേവന പേജ് കണ്ടെത്താനായില്ല. വിഭാഗങ്ങളിലേക്ക് മടങ്ങി ഒരു സേവനം തിരഞ്ഞെടുക്കുക.',
+    docs: [
+      {
+        name: 'ആധാർ',
+        icon: 'bi-person-vcard',
+        what: 'UIDAI നൽകുന്ന 12 അക്ക തിരിച്ചറിയൽ നമ്പർ. കേരള പോർട്ടലുകളിൽ eKYC, പെൻഷൻ DBT, സ്കോളർഷിപ്പ് ബാങ്ക് സീഡിംഗ് എന്നിവയ്ക്ക് ഉപയോഗിക്കുന്നു.',
+        where: 'വിവരങ്ങൾ പുതുക്കാനും നില പരിശോധിക്കാനും അംഗീകൃത ആധാർ സേവാ കേന്ദ്രമോ അക്ഷയ കേന്ദ്രമോ കണ്ടെത്താനും ഔദ്യോഗിക UIDAI വെബ്സൈറ്റ് ഉപയോഗിക്കുക.',
+        url: 'https://uidai.gov.in/'
+      },
+      {
+        name: 'റേഷൻ കാർഡ്',
+        icon: 'bi-card-list',
+        what: 'കേരള സിവിൽ സപ്ലൈസ് വകുപ്പ് നൽകുന്ന കുടുംബ കാർഡ് (AAY, മുൻഗണന/PHH, നോൺ-പ്രയോറിറ്റി സബ്സിഡി, നോൺ-പ്രയോറിറ്റി).',
+        where: 'പുതിയ കാർഡ്, അംഗത്തെ ചേർക്കൽ/ഒഴിവാക്കൽ, വിലാസ മാറ്റം എന്നിവയ്ക്ക് സിവിൽ സപ്ലൈസ് ഇ-സിറ്റിസൺ പോർട്ടലോ അക്ഷയ കേന്ദ്രമോ താലൂക്ക് സപ്ലൈ ഓഫീസോ സമീപിക്കുക.',
+        url: 'https://ecitizen.civilsupplieskerala.gov.in/index.php/c_login'
+      },
+      {
+        name: 'ജനന സർട്ടിഫിക്കറ്റ്',
+        icon: 'bi-file-earmark-person',
+        what: 'നിങ്ങളുടെ ഗ്രാമപഞ്ചായത്ത്, മുനിസിപ്പാലിറ്റി അല്ലെങ്കിൽ കോർപ്പറേഷനിൽ രജിസ്റ്റർ ചെയ്ത ജനനത്തിന്റെ ഔദ്യോഗിക രേഖ.',
+        where: 'രജിസ്റ്റർ ചെയ്ത സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ് ചെയ്യാനും പേര് ചേർക്കാനും തിരുത്തലുകൾക്കും കേരള എൽ.എസ്.ജി.ഡി-യുടെ K-SMART പോർട്ടൽ ഉപയോഗിക്കുക. പഴയ പഞ്ചായത്ത് രേഖകൾ citizen.lsgkerala.gov.in-ലും പരിശോധിക്കാം.',
+        url: 'https://ksmart.lsgkerala.gov.in/'
+      },
+      {
+        name: 'വരുമാന സർട്ടിഫിക്കറ്റ്',
+        icon: 'bi-file-earmark-text',
+        what: 'സ്കോളർഷിപ്പുകൾ, ക്ഷേമ പെൻഷൻ, ഫീസ് ഇളവുകൾ എന്നിവയ്ക്കായി വാർഷിക കുടുംബ വരുമാനം രേഖപ്പെടുത്തി വില്ലേജ് ഓഫീസർ/തഹസിൽദാർ നൽകുന്ന സർട്ടിഫിക്കറ്റ്.',
+        where: 'ആധാർ, റേഷൻ കാർഡ്, വരുമാന/ഭൂനികുതി രേഖകൾ എന്നിവയുമായി കേരള ഇ-ഡിസ്ട്രിക്ട് പോർട്ടൽ വഴിയോ അക്ഷയ കേന്ദ്രം വഴിയോ അപേക്ഷിക്കുക.',
+        url: 'https://edistrict.kerala.gov.in/'
+      },
+      {
+        name: 'വിലാസ രേഖ',
+        icon: 'bi-geo-alt',
+        what: 'താമസസ്ഥലം തെളിയിക്കാൻ സ്വീകരിക്കുന്ന രേഖകൾ — സാധാരണയായി ആധാർ, റേഷൻ കാർഡ്, വോട്ടർ ഐഡി, കറന്റ്/വാട്ടർ ബിൽ, അല്ലെങ്കിൽ താമസ സർട്ടിഫിക്കറ്റ്.',
+        where: 'അപേക്ഷ സ്വീകരിക്കുന്ന ഓഫീസിന് റവന്യൂ താമസ സർട്ടിഫിക്കറ്റ് (e-District) ആണോ തദ്ദേശസ്ഥാപന താമസ സർട്ടിഫിക്കറ്റ് (K-SMART) ആണോ വേണ്ടതെന്ന് ചോദിച്ച് ഉറപ്പാക്കുക.',
+        url: 'https://akshaya.kerala.gov.in/services'
+      }
+    ]
+  }
+};
+
+const services = [
+  {
+    id: 'income',
+    icon: 'bi-cash-coin',
+    tone: 'green',
+    name: {
+      en: 'Income Certificate',
+      ml: 'വരുമാന സർട്ടിഫിക്കറ്റ്'
+    },
+    short: {
+      en: 'Annual family income certificate issued by the Village Officer / Tahsildar via e-District.',
+      ml: 'ഇ-ഡിസ്ട്രിക്ട് വഴി വില്ലേജ് ഓഫീസർ/തഹസിൽദാർ നൽകുന്ന വാർഷിക കുടുംബ വരുമാന സർട്ടിഫിക്കറ്റ്.'
+    },
+    what: {
+      en: 'An official Revenue Department certificate recording annual family income from all sources. Commonly needed for scholarships (e-Grantz), welfare pensions, Ration Card priority category, and educational fee concessions.',
+      ml: 'എല്ലാ സ്രോതസ്സുകളിൽ നിന്നുമുള്ള വാർഷിക കുടുംബ വരുമാനം രേഖപ്പെടുത്തുന്ന റവന്യൂ വകുപ്പിന്റെ ഔദ്യോഗിക സർട്ടിഫിക്കറ്റ്. സ്കോളർഷിപ്പ് (e-Grantz), ക്ഷേമ പെൻഷൻ, റേഷൻ കാർഡ് മുൻഗണനാ വിഭാഗം, ഫീസ് ഇളവ് എന്നിവയ്ക്ക് ആവശ്യമാണ്.'
+    },
+    who: {
+      en: 'Any Kerala resident who needs certified annual family income for an educational, welfare, or government purpose. Family income of earning members in the household is assessed by the Village Officer.',
+      ml: 'വിദ്യാഭ്യാസ, ക്ഷേമ, സർക്കാർ ആവശ്യങ്ങൾക്കായി കുടുംബ വരുമാനം സാക്ഷ്യപ്പെടുത്തേണ്ട കേരള താമസക്കാർ. കുടുംബത്തിലെ വരുമാനമുള്ള അംഗങ്ങളുടെ വരുമാനം വില്ലേജ് ഓഫീസർ പരിശോധിക്കും.'
+    },
+    where: {
+      en: 'Apply online via Kerala e-District (edistrict.kerala.gov.in) or through a nearby Akshaya centre. Processed by the Village Officer / Tahsildar. Helpdesk: 0471-2525444.',
+      ml: 'കേരള ഇ-ഡിസ്ട്രിക്ട് (edistrict.kerala.gov.in) വഴിയോ അടുത്തുള്ള അക്ഷയ കേന്ദ്രം വഴിയോ അപേക്ഷിക്കാം. വില്ലേജ് ഓഫീസർ / തഹസിൽദാർ പരിശോധിക്കുന്നു. ഹെൽപ്ഡെസ്ക്: 0471-2525444.'
+    },
+    url: 'https://edistrict.kerala.gov.in/',
+    keywords: ['income', 'salary', 'revenue', 'village officer', 'tahsildar', 'edistrict', 'e-district', 'വരുമാനം', 'വരുമാന', 'ഇ-ഡിസ്ട്രിക്ട്'],
+    docs: [
+      { key: 'aadhaar', en: 'Aadhaar Card of the applicant', ml: 'അപേക്ഷകന്റെ ആധാർ കാർഡ്' },
+      { key: 'ration', en: 'Ration Card (front & member details pages)', ml: 'റേഷൻ കാർഡ് (മുൻപേജും അംഗങ്ങളുടെ വിവരങ്ങളുള്ള പേജും)' },
+      { key: 'incomeProof', en: 'Income proof (Salary Certificate, Employer Certificate, Pension Book, or IT Return, if applicable)', ml: 'വരുമാന തെളിവ് (ശമ്പള സർട്ടിഫിക്കറ്റ്, തൊഴിലുടമ സർട്ടിഫിക്കറ്റ്, പെൻഷൻ ബുക്ക് അല്ലെങ്കിൽ ഐ.ടി. റിട്ടേൺ — ബാധകമെങ്കിൽ)' },
+      { key: 'landTax', en: 'Latest Land Tax / Basic Tax Receipt (if family owns land)', ml: 'ഏറ്റവും പുതിയ ഭൂനികുതി രസീത് (കുടുംബത്തിന് ഭൂമിയുണ്ടെങ്കിൽ)' },
+      { key: 'selfDecl', en: 'Self-declaration (generated during online/Akshaya submission)', ml: 'സ്വയം സാക്ഷ്യപത്രം (ഓൺലൈൻ/അക്ഷയ അപേക്ഷയിൽ തയ്യാറാക്കുന്നത്)' }
+    ],
+    steps: {
+      en: [
+        'Log in or complete One-Time Registration on edistrict.kerala.gov.in (or visit an Akshaya centre).',
+        'Select "Income Certificate", enter family and annual income details, and state the purpose.',
+        'Upload clear PDF scans of supporting documents (e-District typically limits scans to 100 KB per page).',
+        'Pay the nominal fee, save your application number, and download the digitally signed certificate (also available in DigiLocker).'
+      ],
+      ml: [
+        'edistrict.kerala.gov.in-ൽ ലോഗിൻ ചെയ്യുക അല്ലെങ്കിൽ വൺ-ടൈം രജിസ്ട്രേഷൻ പൂർത്തിയാക്കുക (അല്ലെങ്കിൽ അക്ഷയ കേന്ദ്രം സന്ദർശിക്കുക).',
+        '"Income Certificate" തിരഞ്ഞെടുത്ത് കുടുംബ-വരുമാന വിവരങ്ങളും ആവശ്യവും രേഖപ്പെടുത്തുക.',
+        'അനുബന്ധ രേഖകൾ വ്യക്തമായ PDF ആയി അപ്‌ലോഡ് ചെയ്യുക (ഇ-ഡിസ്ട്രിക്ടിൽ സാധാരണയായി ഒരു പേജിന് 100 KB പരിധിയുണ്ട്).',
+        'നിശ്ചിത ഫീസ് അടച്ച് അപേക്ഷാ നമ്പർ സൂക്ഷിക്കുക; അംഗീകരിച്ച ശേഷം ഡിജിറ്റൽ ഒപ്പുള്ള സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ് ചെയ്യുക (ഡിജിലോക്കറിലും ലഭ്യമാകും).'
+      ]
+    },
+    feesTime: {
+      en: 'Typical processing time: 6 working days under e-District Citizen Charter guidelines. Typical Akshaya/portal cost: ~₹15–₹28 (statutory fee + scanning/service charge; ~₹10–₹12 concessional rate for SC/ST applicants). Confirm exact fee on the portal.',
+      ml: 'സാധാരണ നടപടിസമയം: ഇ-ഡിസ്ട്രിക്ട് സിറ്റിസൺ ചാർട്ടർ പ്രകാരം 6 പ്രവൃത്തി ദിവസങ്ങൾ. സൂചനാ ചെലവ്: അക്ഷയ/പോർട്ടൽ വഴി ~₹15–₹28 (സർക്കാർ ഫീസ് + സ്കാനിംഗ്/സേവന നിരക്ക്; SC/ST വിഭാഗത്തിന് ~₹10–₹12 ഇളവ്). കൃത്യമായ ഫീസ് പോർട്ടലിൽ ഉറപ്പാക്കുക.'
+    }
+  },
+  {
+    id: 'caste',
+    icon: 'bi-people',
+    tone: 'blue',
+    name: {
+      en: 'Caste / Community Certificate',
+      ml: 'ജാതി / സമുദായ സർട്ടിഫിക്കറ്റ്'
+    },
+    short: {
+      en: 'SC, ST, OBC, or Community certificate issued by the Revenue Department via e-District.',
+      ml: 'ഇ-ഡിസ്ട്രിക്ട് വഴി റവന്യൂ വകുപ്പ് നൽകുന്ന SC, ST, OBC അല്ലെങ്കിൽ സമുദായ സർട്ടിഫിക്കറ്റ്.'
+    },
+    what: {
+      en: 'An official Revenue certificate confirming an applicant’s caste or community (Caste Certificate for SC/ST; Community Certificate for OBC/SEBC/others) for educational admissions, scholarships, and reservation benefits.',
+      ml: 'വിദ്യാഭ്യാസ പ്രവേശനം, സ്കോളർഷിപ്പ്, സംവരണ ആനുകൂല്യങ്ങൾ എന്നിവയ്ക്കായി അപേക്ഷകന്റെ ജാതിയോ സമുദായമോ സ്ഥിരീകരിക്കുന്ന റവന്യൂ സർട്ടിഫിക്കറ്റ് (SC/ST-യ്ക്ക് ജാതി സർട്ടിഫിക്കറ്റും OBC/SEBC-യ്ക്ക് സമുദായ സർട്ടിഫിക്കറ്റും).'
+    },
+    who: {
+      en: 'Residents of Kerala applying for educational, employment, or welfare benefits that require certified caste or community status. Choose the exact certificate type (Caste vs. Community) matching your category.',
+      ml: 'ജാതി അല്ലെങ്കിൽ സമുദായ സ്ഥിരീകരണം ആവശ്യമായ വിദ്യാഭ്യാസ, തൊഴിൽ, ക്ഷേമ ആവശ്യങ്ങൾക്കായി അപേക്ഷിക്കുന്ന കേരള താമസക്കാർ. നിങ്ങളുടെ വിഭാഗത്തിന് അനുയോജ്യമായ സർട്ടിഫിക്കറ്റ് തരം തിരഞ്ഞെടുക്കുക.'
+    },
+    where: {
+      en: 'Apply on Kerala e-District (edistrict.kerala.gov.in) or at an Akshaya centre. Verified by the Village Officer and issued by the Tahsildar. Helpdesk: 0471-2525444.',
+      ml: 'കേരള ഇ-ഡിസ്ട്രിക്ട് (edistrict.kerala.gov.in) വഴിയോ അക്ഷയ കേന്ദ്രം വഴിയോ അപേക്ഷിക്കുക. വില്ലേജ് ഓഫീസർ പരിശോധിച്ച് തഹസിൽദാർ നൽകുന്നു. ഹെൽപ്ഡെസ്ക്: 0471-2525444.'
+    },
+    url: 'https://edistrict.kerala.gov.in/',
+    keywords: ['caste', 'community', 'sc', 'st', 'obc', 'sebc', 'reservation', 'sslc', 'edistrict', 'ജാതി', 'സമുദായ', 'സംവരണം'],
+    docs: [
+      { key: 'sslc', en: 'Applicant’s SSLC Book or School Leaving Certificate showing religion and caste (if available)', ml: 'അപേക്ഷകന്റെ മതവും ജാതിയും രേഖപ്പെടുത്തിയ SSLC ബുക്ക് / സ്കൂൾ സർട്ടിഫിക്കറ്റ് (ലഭ്യമെങ്കിൽ)' },
+      { key: 'parentCaste', en: 'Parent’s community proof (parent’s SSLC book, earlier caste certificate, or ancestral revenue record)', ml: 'മാതാപിതാക്കളുടെ സമുദായ തെളിവ് (SSLC ബുക്ക്, മുൻ ജാതി സർട്ടിഫിക്കറ്റ് അല്ലെങ്കിൽ പഴയ റവന്യൂ രേഖ)' },
+      { key: 'aadhaar', en: 'Aadhaar Card of the applicant', ml: 'അപേക്ഷകന്റെ ആധാർ കാർഡ്' },
+      { key: 'ration', en: 'Ration Card copy', ml: 'റേഷൻ കാർഡിന്റെ പകർപ്പ്' },
+      { key: 'photoDecl', en: 'Passport-size photograph and self-declaration (for online upload)', ml: 'പാസ്പോർട്ട് സൈസ് ഫോട്ടോയും സ്വയം സാക്ഷ്യപത്രവും' }
+    ],
+    steps: {
+      en: [
+        'Log in on edistrict.kerala.gov.in or visit a nearby Akshaya centre.',
+        'Select the exact service: "Caste Certificate" (for SC/ST) or "Community Certificate" (for OBC/other communities).',
+        'Upload clear PDF scans (typically up to 100 KB per page) of school records and parent’s community proof.',
+        'Submit and track your application status online; download the digitally signed certificate once approved.'
+      ],
+      ml: [
+        'edistrict.kerala.gov.in-ൽ ലോഗിൻ ചെയ്യുക അല്ലെങ്കിൽ അടുത്തുള്ള അക്ഷയ കേന്ദ്രം സന്ദർശിക്കുക.',
+        'ശരിയായ സേവനം തിരഞ്ഞെടുക്കുക: SC/ST വിഭാഗത്തിന് "Caste Certificate", മറ്റു സമുദായങ്ങൾക്ക് "Community Certificate".',
+        'സ്കൂൾ രേഖകളും മാതാപിതാക്കളുടെ സമുദായ തെളിവുകളും വ്യക്തമായ PDF-ൽ (സാധാരണയായി ഒരു പേജിന് 100 KB വരെ) അപ്‌ലോഡ് ചെയ്യുക.',
+        'അപേക്ഷ സമർപ്പിച്ച് സ്ഥിതി പരിശോധിക്കുക; അംഗീകാരത്തിന് ശേഷം ഡിജിറ്റൽ സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ് ചെയ്യുക.'
+      ]
+    },
+    feesTime: {
+      en: 'Typical processing time: 3 to 5 working days (longer if field/ancestral verification is needed). Typical Akshaya/portal cost: ~₹25–₹28 general (~₹10–₹12 for SC/ST applicants). Confirm exact fee on e-District.',
+      ml: 'സാധാരണ നടപടിസമയം: 3 മുതൽ 5 പ്രവൃത്തി ദിവസങ്ങൾ (കൂടുതൽ പരിശോധന വേണമെങ്കിൽ സമയം കൂടാം). സൂചനാ ചെലവ്: അക്ഷയ/പോർട്ടൽ വഴി ~₹25–₹28 (SC/ST വിഭാഗത്തിന് ~₹10–₹12). കൃത്യമായ ഫീസ് ഇ-ഡിസ്ട്രിക്ടിൽ ഉറപ്പാക്കുക.'
+    }
+  },
+  {
+    id: 'birth',
+    icon: 'bi-file-earmark-person',
+    tone: 'lime',
+    name: {
+      en: 'Birth Certificate',
+      ml: 'ജനന സർട്ടിഫിക്കറ്റ്'
+    },
+    short: {
+      en: 'Register, download, or correct birth records via Kerala’s K-SMART portal.',
+      ml: 'കേരളത്തിന്റെ K-SMART പോർട്ടൽ വഴി ജനന സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ്, രജിസ്ട്രേഷൻ, തിരുത്തൽ.'
+    },
+    what: {
+      en: 'The official civil-registration record of a birth maintained by the Local Self Government Department (Grama Panchayat, Municipality, or Corporation). Kerala has unified civil registration services on K-SMART.',
+      ml: 'ഗ്രാമപഞ്ചായത്ത്, മുനിസിപ്പാലിറ്റി അല്ലെങ്കിൽ കോർപ്പറേഷൻ സൂക്ഷിക്കുന്ന ജനനത്തിന്റെ ഔദ്യോഗിക സിവിൽ രജിസ്ട്രേഷൻ രേഖ. കേരളത്തിലെ തദ്ദേശസ്ഥാപന സിവിൽ രജിസ്ട്രേഷൻ സേവനങ്ങൾ K-SMART-ൽ ഏകീകരിച്ചിട്ടുണ്ട്.'
+    },
+    who: {
+      en: 'Parents, the individual, or an authorised family member seeking a copy of a registered birth record, adding a child’s name, correcting details, or registering a birth.',
+      ml: 'രജിസ്റ്റർ ചെയ്ത ജനന സർട്ടിഫിക്കറ്റ് പകർപ്പ്, കുട്ടിയുടെ പേര് ചേർക്കൽ, തിരുത്തൽ അല്ലെങ്കിൽ പുതിയ രജിസ്ട്രേഷൻ എന്നിവയ്ക്കായി മാതാപിതാക്കൾക്കോ വ്യക്തിക്കോ ബന്ധുക്കൾക്കോ അപേക്ഷിക്കാം.'
+    },
+    where: {
+      en: 'Use K-SMART (ksmart.lsgkerala.gov.in) for Quick Certificate download, name addition, or corrections across Grama Panchayats, Municipalities, and Corporations. Older legacy Panchayat records may also be checked at citizen.lsgkerala.gov.in, or ask an Akshaya centre.',
+      ml: 'ഗ്രാമപഞ്ചായത്തുകൾ, മുനിസിപ്പാലിറ്റികൾ, കോർപ്പറേഷനുകൾ എന്നിവയിലെ Quick Certificate ഡൗൺലോഡ്, പേര് ചേർക്കൽ, തിരുത്തൽ എന്നിവയ്ക്ക് K-SMART (ksmart.lsgkerala.gov.in) ഉപയോഗിക്കുക. പഴയ പഞ്ചായത്ത് രേഖകൾ citizen.lsgkerala.gov.in-ലോ അക്ഷയ കേന്ദ്രത്തിലോ പരിശോധിക്കാം.'
+    },
+    url: 'https://ksmart.lsgkerala.gov.in/',
+    secondaryLink: {
+      url: 'https://citizen.lsgkerala.gov.in/',
+      label: { en: 'Legacy Panchayat records', ml: 'പഴയ പഞ്ചായത്ത് രേഖകൾ' }
+    },
+    keywords: ['birth', 'ksmart', 'k-smart', 'lsgd', 'panchayat', 'municipality', 'corporation', 'name addition', 'ജനനം', 'ജനന സർട്ടിഫിക്കറ്റ്', 'കെ-സ്മാർട്ട്'],
+    docs: [
+      { key: 'birthDetails', en: 'Birth details: District, Local Body (Panchayat/Municipality/Corporation), Date of Birth, Gender & Mother’s Name (in English)', ml: 'ജനന വിവരങ്ങൾ: ജില്ല, തദ്ദേശസ്ഥാപനം, ജനനത്തീയതി, ലിംഗം, അമ്മയുടെ പേര് (ഇംഗ്ലീഷിൽ)' },
+      { key: 'hospital', en: 'Hospital birth report / discharge summary (for new registration or date/hospital corrections)', ml: 'ആശുപത്രി ജനന റിപ്പോർട്ട് / ഡിസ്ചാർജ് സമ്മറി (പുതിയ രജിസ്ട്രേഷനോ തിരുത്തലിനോ)' },
+      { key: 'parentsId', en: 'Parents’ Aadhaar / identity proof (for name addition, correction, or citizen login)', ml: 'മാതാപിതാക്കളുടെ ആധാർ / തിരിച്ചറിയൽ രേഖ (പേര് ചേർക്കലിനോ തിരുത്തലിനോ)' },
+      { key: 'existingCert', en: 'Existing Birth Certificate / registration number (if requesting correction or Non-Availability Certificate)', ml: 'നിലവിലുള്ള ജനന സർട്ടിഫിക്കറ്റ് / രജിസ്ട്രേഷൻ നമ്പർ (തിരുത്തലിനോ NAC-നോ)' }
+    ],
+    steps: {
+      en: [
+        'To download an already registered certificate, open ksmart.lsgkerala.gov.in and choose "Quick Certificate → Birth".',
+        'Select District, Local Body Type & Name, Date of Birth, Gender, and Mother’s Name, complete the captcha, and download the digitally signed PDF.',
+        'For child name inclusion, spelling/detail corrections, or a Non-Availability Certificate (NAC), sign in on K-SMART via Citizen Login or visit an Akshaya centre.',
+        'For unregistered or very old records not yet digitised, contact the Grama Panchayat, Municipality, or Corporation office where the birth occurred.'
+      ],
+      ml: [
+        'ഇതിനകം രജിസ്റ്റർ ചെയ്ത സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ് ചെയ്യാൻ ksmart.lsgkerala.gov.in തുറന്ന് "Quick Certificate → Birth" തിരഞ്ഞെടുക്കുക.',
+        'ജില്ല, തദ്ദേശസ്ഥാപനം, ജനനത്തീയതി, ലിംഗം, അമ്മയുടെ പേര് എന്നിവ നൽകി ക്യാപ്ച പൂർത്തിയാക്കി ഡിജിറ്റൽ PDF ഡൗൺലോഡ് ചെയ്യുക.',
+        'കുട്ടിയുടെ പേര് ചേർക്കൽ, അക്ഷരത്തെറ്റ് തിരുത്തൽ അല്ലെങ്കിൽ NAC എന്നിവയ്ക്ക് K-SMART-ൽ Citizen Login വഴിയോ അക്ഷയ കേന്ദ്രം വഴിയോ അപേക്ഷിക്കുക.',
+        'ഡിജിറ്റൈസ് ചെയ്യാത്ത പഴയ രേഖകൾക്കായി ജനനം രജിസ്റ്റർ ചെയ്ത പഞ്ചായത്ത്, മുനിസിപ്പാലിറ്റി അല്ലെങ്കിൽ കോർപ്പറേഷൻ ഓഫീസുമായി ബന്ധപ്പെടുക.'
+      ]
+    },
+    feesTime: {
+      en: 'Quick Certificate download for already-digitised records is instant and free online. At Akshaya centres, K-SMART certificate facilitation charges are typically ₹40 (plus ~₹10/page for printing). New registrations or corrections depend on local-body registrar verification.',
+      ml: 'ഡിജിറ്റൈസ് ചെയ്ത രേഖകൾക്കുള്ള Quick Certificate ഡൗൺലോഡ് ഓൺലൈനായി ഉടനടി സൗജന്യമായി ലഭിക്കും. അക്ഷയ കേന്ദ്രങ്ങളിൽ K-SMART സേവന നിരക്ക് സാധാരണയായി ₹40 ആണ് (പ്രിന്റിന് പേജിന് ~₹10). പുതിയ രജിസ്ട്രേഷനും തിരുത്തലിനും തദ്ദേശ രജിസ്ട്രാർ പരിശോധനാ സമയം ബാധകമാണ്.'
+    }
+  },
+  {
+    id: 'residence',
+    icon: 'bi-house-check',
+    tone: 'sky',
+    name: {
+      en: 'Residence Certificate',
+      ml: 'താമസ സർട്ടിഫിക്കറ്റ്'
+    },
+    short: {
+      en: 'Revenue Residence Certificate (e-District) or Local Body Residence Certificate (K-SMART).',
+      ml: 'റവന്യൂ താമസ സർട്ടിഫിക്കറ്റ് (e-District) അല്ലെങ്കിൽ തദ്ദേശസ്ഥാപന താമസ സർട്ടിഫിക്കറ്റ് (K-SMART).'
+    },
+    what: {
+      en: 'Kerala issues two distinct Residence Certificates: (1) Revenue Department Residence Certificate via e-District (issued by Village Officer/Tahsildar for domicile/village residency), and (2) Local Body Residence Certificate via K-SMART (linked to your building/door number for ration cards, utilities, etc.).',
+      ml: 'കേരളത്തിൽ രണ്ട് തരം താമസ സർട്ടിഫിക്കറ്റുകളുണ്ട്: (1) ഇ-ഡിസ്ട്രിക്ട് വഴി വില്ലേജ് ഓഫീസർ/തഹസിൽദാർ നൽകുന്ന റവന്യൂ താമസ സർട്ടിഫിക്കറ്റ്, (2) K-SMART വഴി തദ്ദേശസ്ഥാപനം കെട്ടിട/വീട്ടുനമ്പർ അടിസ്ഥാനത്തിൽ നൽകുന്ന താമസ സർട്ടിഫിക്കറ്റ് (റേഷൻ കാർഡ്, കണക്ഷൻ തുടങ്ങിയവയ്ക്ക്).'
+    },
+    who: {
+      en: 'Residents who need proof of living at a Kerala address. First confirm with the requesting office whether they need the Revenue certificate (e-District) or Local Body building-linked certificate (K-SMART).',
+      ml: 'കേരളത്തിലെ താമസവിലാസം തെളിയിക്കേണ്ടവർ. അപേക്ഷ സ്വീകരിക്കുന്ന ഓഫീസിന് റവന്യൂ സർട്ടിഫിക്കറ്റ് (e-District) ആണോ തദ്ദേശസ്ഥാപന സർട്ടിഫിക്കറ്റ് (K-SMART) ആണോ വേണ്ടതെന്ന് ആദ്യം ഉറപ്പാക്കുക.'
+    },
+    where: {
+      en: 'Apply on edistrict.kerala.gov.in for a Revenue Residence Certificate, or on ksmart.lsgkerala.gov.in (using your local body, ward & door number) for a Local Body Residence Certificate. Akshaya centres assist with both.',
+      ml: 'റവന്യൂ താമസ സർട്ടിഫിക്കറ്റിന് edistrict.kerala.gov.in-ലും, വാർഡ്/വീട്ടുനമ്പർ അടിസ്ഥാനത്തിലുള്ള തദ്ദേശ താമസ സർട്ടിഫിക്കറ്റിന് ksmart.lsgkerala.gov.in-ലും അപേക്ഷിക്കാം. രണ്ടിനും അക്ഷയ കേന്ദ്രം സഹായിക്കും.'
+    },
+    url: 'https://edistrict.kerala.gov.in/',
+    secondaryLink: {
+      url: 'https://ksmart.lsgkerala.gov.in/',
+      label: { en: 'Open K-SMART (Local Body)', ml: 'K-SMART തുറക്കുക (തദ്ദേശസ്ഥാപനം)' }
+    },
+    keywords: ['residence', 'resident', 'domicile', 'door number', 'ksmart', 'edistrict', 'address', 'താമസ', 'വാസസ്ഥല', 'വിലാസം'],
+    docs: [
+      { key: 'aadhaar', en: 'Aadhaar Card', ml: 'ആധാർ കാർഡ്' },
+      { key: 'rationVoter', en: 'Ration Card or Voter ID (EPIC)', ml: 'റേഷൻ കാർഡ് അല്ലെങ്കിൽ വോട്ടർ ഐഡി' },
+      { key: 'utility', en: 'Local address proof (Electricity Bill, Water Bill, Property Tax Receipt, or Registered Rent Agreement)', ml: 'പ്രാദേശിക വിലാസ തെളിവ് (കറന്റ്/വാട്ടർ ബിൽ, വസ്തുനികുതി രസീത് അല്ലെങ്കിൽ രജിസ്റ്റർ ചെയ്ത വാടക കരാർ)' },
+      { key: 'doorNo', en: 'Ward number & Building/Door number (required for K-SMART Local Body Residence Certificate)', ml: 'വാർഡ് നമ്പറും കെട്ടിട/വീട്ടുനമ്പറും (K-SMART തദ്ദേശ താമസ സർട്ടിഫിക്കറ്റിന് ആവശ്യമാണ്)' }
+    ],
+    steps: {
+      en: [
+        'Confirm whether the receiving office requires a Revenue Residence Certificate (e-District) or a Local Body Residence Certificate (K-SMART).',
+        'For Revenue Residence: log in to edistrict.kerala.gov.in, upload Aadhaar, Ration Card/Voter ID, and address proof.',
+        'For Local Body Residence: log in to ksmart.lsgkerala.gov.in, search your building using local body, ward, and door number, and apply as owner or occupier/relative.',
+        'Complete verification (including OTP if prompted on K-SMART) and download the digitally signed certificate.'
+      ],
+      ml: [
+        'ആവശ്യപ്പെടുന്ന ഓഫീസിന് റവന്യൂ താമസ സർട്ടിഫിക്കറ്റ് (e-District) ആണോ തദ്ദേശസ്ഥാപന സർട്ടിഫിക്കറ്റ് (K-SMART) ആണോ വേണ്ടതെന്ന് ഉറപ്പാക്കുക.',
+        'റവന്യൂ സർട്ടിഫിക്കറ്റിന്: edistrict.kerala.gov.in-ൽ ലോഗിൻ ചെയ്ത് ആധാർ, റേഷൻ കാർഡ്/വോട്ടർ ഐഡി, വിലാസ രേഖ എന്നിവ അപ്‌ലോഡ് ചെയ്യുക.',
+        'തദ്ദേശസ്ഥാപന സർട്ടിഫിക്കറ്റിന്: ksmart.lsgkerala.gov.in-ൽ തദ്ദേശസ്ഥാപനം, വാർഡ്, വീട്ടുനമ്പർ എന്നിവ ഉപയോഗിച്ച് കെട്ടിടം കണ്ടെത്തി ഉടമയായോ താമസക്കാരനായോ അപേക്ഷിക്കുക.',
+        'പരിശോധന പൂർത്തിയായ ശേഷം ഡിജിറ്റൽ ഒപ്പുള്ള സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ് ചെയ്യുക.'
+      ]
+    },
+    feesTime: {
+      en: 'Typical e-District SLA: 3 working days (up to 5 days). Typical Akshaya cost: ~₹25–₹28 for e-District (~₹10–₹12 for SC/ST) or ₹40 Akshaya service charge for K-SMART applications. Confirm exact portal fees before payment.',
+      ml: 'സാധാരണ e-District സമയം: 3 പ്രവൃത്തി ദിവസങ്ങൾ (പരമാവധി 5 ദിവസം). സൂചനാ അക്ഷയ ചെലവ്: e-District-ന് ~₹25–₹28 (SC/ST ~₹10–₹12), K-SMART സേവനത്തിന് ₹40. അടയ്ക്കുന്നതിന് മുമ്പ് പോർട്ടൽ ഫീസ് ഉറപ്പാക്കുക.'
+    }
+  },
+  {
+    id: 'ration',
+    icon: 'bi-basket2',
+    tone: 'green',
+    name: {
+      en: 'Ration Card Services',
+      ml: 'റേഷൻ കാർഡ് സേവനങ്ങൾ'
+    },
+    short: {
+      en: 'New card, member addition/deletion, surrender, and corrections via Civil Supplies e-Citizen.',
+      ml: 'സിവിൽ സപ്ലൈസ് ഇ-സിറ്റിസൺ വഴി പുതിയ കാർഡ്, പേര് ചേർക്കൽ/ഒഴിവാക്കൽ, മാറ്റങ്ങൾ.'
+    },
+    what: {
+      en: 'Household ration card services managed by the Kerala Department of Civil Supplies & Consumer Affairs, including new card applications, adding a newborn or spouse, member deletion/surrender certificates, address changes, and LPG updates.',
+      ml: 'കേരള സിവിൽ സപ്ലൈസ് വകുപ്പ് കൈകാര്യം ചെയ്യുന്ന റേഷൻ കാർഡ് സേവനങ്ങൾ: പുതിയ കാർഡ്, കുഞ്ഞിനെയോ ജീവിതപങ്കാളിയെയോ ചേർക്കൽ, അംഗത്തെ ഒഴിവാക്കൽ/കൈയൊഴിയൽ സർട്ടിഫിക്കറ്റ്, വിലാസ മാറ്റം, ഗ്യാസ് വിവരം പുതുക്കൽ.'
+    },
+    who: {
+      en: 'Kerala households applying for a new ration card or updating an existing card. Aadhaar KYC is required for family members listed on the card.',
+      ml: 'പുതിയ റേഷൻ കാർഡിനോ നിലവിലെ കാർഡിൽ മാറ്റങ്ങൾ വരുത്താനോ അപേക്ഷിക്കുന്ന കേരളത്തിലെ കുടുംബങ്ങൾ. കാർഡിലെ അംഗങ്ങൾക്ക് ആധാർ KYC ആവശ്യമാണ്.'
+    },
+    where: {
+      en: 'Apply online at ecitizen.civilsupplieskerala.gov.in or through an Akshaya centre / Taluk Supply Office (TSO). Official helplines: 1967, 1800-425-1550, 0471-2322155.',
+      ml: 'ecitizen.civilsupplieskerala.gov.in വഴിയോ അക്ഷയ കേന്ദ്രം / താലൂക്ക് സപ്ലൈ ഓഫീസ് (TSO) വഴിയോ അപേക്ഷിക്കുക. ഔദ്യോഗിക സഹായ നമ്പറുകൾ: 1967, 1800-425-1550, 0471-2322155.'
+    },
+    url: 'https://ecitizen.civilsupplieskerala.gov.in/index.php/c_login',
+    secondaryLink: {
+      url: 'https://civilsupplieskerala.gov.in/',
+      label: { en: 'Civil Supplies main site', ml: 'സിവിൽ സപ്ലൈസ് പ്രധാന സൈറ്റ്' }
+    },
+    keywords: ['ration', 'food card', 'civil supplies', 'ecitizen', 'member addition', 'surrender', 'ente ration card', '1967', 'റേഷൻ', 'സിവിൽ സപ്ലൈസ്'],
+    docs: [
+      { key: 'aadhaarAll', en: 'Aadhaar Cards of all family members', ml: 'കുടുംബത്തിലെ എല്ലാ അംഗങ്ങളുടെയും ആധാർ കാർഡുകൾ' },
+      { key: 'resProof', en: 'Residence proof (Local Body Residence/Ownership Certificate, Electricity/Water bill, or Registered Rent Agreement)', ml: 'താമസ തെളിവ് (തദ്ദേശ താമസ/ഉടമസ്ഥാവകാശ സർട്ടിഫിക്കറ്റ്, കറന്റ്/വാട്ടർ ബിൽ അല്ലെങ്കിൽ രജിസ്റ്റർ ചെയ്ത വാടക കരാർ)' },
+      { key: 'incomeCert', en: 'Income Certificate from Village Officer (for Priority/PHH or Yellow/AAY category applications)', ml: 'വില്ലേജ് ഓഫീസറുടെ വരുമാന സർട്ടിഫിക്കറ്റ് (മുൻഗണന/PHH അല്ലെങ്കിൽ AAY വിഭാഗങ്ങൾക്ക്)' },
+      { key: 'eventCert', en: 'Supporting certificate: Birth Certificate (newborn), Marriage + Surrender/Deletion Certificate (spouse), or Death Certificate (deletion)', ml: 'അനുബന്ധ സർട്ടിഫിക്കറ്റ്: ജനന സർട്ടിഫിക്കറ്റ് (കുട്ടി), വിവാഹ + കൈയൊഴിയൽ സർട്ടിഫിക്കറ്റ് (പങ്കാളി), അല്ലെങ്കിൽ മരണ സർട്ടിഫിക്കറ്റ്' },
+      { key: 'photoGas', en: 'Passport photo of head of household (senior woman member) & Gas Consumer Book (if updating LPG link)', ml: 'കുടുംബനാഥയുടെ (മുതിർന്ന വനിതാ അംഗം) ഫോട്ടോയും ഗ്യാസ് കൺസ്യൂമർ ബുക്കും (LPG ലിങ്ക് പുതുക്കാനെങ്കിൽ)' }
+    ],
+    steps: {
+      en: [
+        'Open ecitizen.civilsupplieskerala.gov.in (Citizen Login) or visit a nearby Akshaya centre.',
+        'Choose the specific service: New Ration Card, Member Addition, Member Deletion, Surrender Certificate, or Card Correction.',
+        'Upload Aadhaar, residence proof, and event-specific certificates (such as Birth, Marriage, Death, or previous Surrender Certificate).',
+        'Track application status on the e-Citizen portal or the official "Ente Ration Card" app; call 1967 for helpdesk queries.'
+      ],
+      ml: [
+        'ecitizen.civilsupplieskerala.gov.in (Citizen Login) തുറക്കുക അല്ലെങ്കിൽ അടുത്തുള്ള അക്ഷയ കേന്ദ്രം സന്ദർശിക്കുക.',
+        'ആവശ്യമുള്ള സേവനം തിരഞ്ഞെടുക്കുക: പുതിയ കാർഡ്, അംഗത്തെ ചേർക്കൽ, ഒഴിവാക്കൽ, കൈയൊഴിയൽ സർട്ടിഫിക്കറ്റ് അല്ലെങ്കിൽ തിരുത്തൽ.',
+        'ആധാർ, താമസ തെളിവ്, ബന്ധപ്പെട്ട സർട്ടിഫിക്കറ്റുകൾ (ജനന/വിവാഹ/മരണ/കൈയൊഴിയൽ സർട്ടിഫിക്കറ്റ്) അപ്‌ലോഡ് ചെയ്യുക.',
+        'ഇ-സിറ്റിസൺ പോർട്ടലിലോ "Ente Ration Card" ആപ്പിലോ സ്ഥിതി പരിശോധിക്കുക; സംശയങ്ങൾക്ക് 1967-ൽ വിളിക്കുക.'
+      ]
+    },
+    feesTime: {
+      en: 'Fees and processing times vary by request type (new card, transfer, member update, duplicate card) and Taluk Supply Office verification. Confirm the exact fee on the e-Citizen portal or at an Akshaya centre.',
+      ml: 'സേവനത്തിന്റെ തരം (പുതിയ കാർഡ്, മാറ്റം, ഡ്യൂപ്ലിക്കേറ്റ് കാർഡ്) അനുസരിച്ചും താലൂക്ക് സപ്ലൈ ഓഫീസ് പരിശോധന അനുസരിച്ചും ഫീസും സമയവും വ്യത്യാസപ്പെടാം. കൃത്യമായ നിരക്ക് ഇ-സിറ്റിസൺ പോർട്ടലിലോ അക്ഷയ കേന്ദ്രത്തിലോ ഉറപ്പാക്കുക.'
+    }
+  },
+  {
+    id: 'pension',
+    icon: 'bi-person-hearts',
+    tone: 'blue',
+    name: {
+      en: 'Pension Services (Sevana)',
+      ml: 'ക്ഷേമ പെൻഷൻ സേവനങ്ങൾ (സേവന)'
+    },
+    short: {
+      en: 'Kerala Social Security Pensions (Old Age, Widow, Disability, Agricultural Labour & Unmarried Women).',
+      ml: 'കേരള സാമൂഹിക സുരക്ഷാ പെൻഷനുകൾ (വാർദ്ധക്യ, വിധവ, ഭിന്നശേഷി, കർഷകത്തൊഴിലാളി, അവിവാഹിത).'
+    },
+    what: {
+      en: 'Social security pensions administered by Kerala’s Local Self Government Department via the Sevana Pension portal, including Old Age (IGNOAPS), Widow, Disability (40%+), Agricultural Labour, and Unmarried Women (50+) pensions.',
+      ml: 'തദ്ദേശസ്വയംഭരണ വകുപ്പ് സേവന (Sevana) പോർട്ടൽ വഴി നൽകുന്ന സാമൂഹിക സുരക്ഷാ പെൻഷനുകൾ: വാർദ്ധക്യ (IGNOAPS), വിധവ, ഭിന്നശേഷി (40%+), കർഷകത്തൊഴിലാളി, 50 കഴിഞ്ഞ അവിവാഹിത വനിതാ പെൻഷൻ.'
+    },
+    who: {
+      en: 'Permanent Kerala residents (typically 3+ continuous years) whose annual family income is within the limit (generally up to ₹1,00,000) and who meet scheme criteria & exclusions (e.g., age 60+ for Old Age; not an income-tax payer or service pensioner). Confirm current rules with your local body.',
+      ml: 'കുറഞ്ഞത് 3 വർഷമെങ്കിലും കേരളത്തിൽ സ്ഥിരതാമസമുള്ളവരും വാർഷിക കുടുംബ വരുമാനം പരിധിക്കുള്ളിലുള്ളവരുമായ (സാധാരണയായി ₹1,00,000 വരെ) അർഹർ. ആദായനികുതി ദായകരോ സർക്കാർ പെൻഷൻകാരോ ആകരുത്. നിലവിലെ ചട്ടങ്ങൾ തദ്ദേശസ്ഥാപനത്തോട് ഉറപ്പാക്കുക.'
+    },
+    where: {
+      en: 'Check status, forms, and DBT details on Sevana Pension (welfarepension.lsgkerala.gov.in) or LSGD (lsgkerala.gov.in/en/welfare_pension). Submit applications through your Grama Panchayat, Municipality, Corporation, or an Akshaya centre.',
+      ml: 'സ്ഥിതിയും ഫോമുകളും DBT വിവരങ്ങളും സേവന പോർട്ടലിൽ (welfarepension.lsgkerala.gov.in) പരിശോധിക്കാം. അപേക്ഷകൾ ഗ്രാമപഞ്ചായത്ത്, മുനിസിപ്പാലിറ്റി, കോർപ്പറേഷൻ അല്ലെങ്കിൽ അക്ഷയ കേന്ദ്രം വഴി സമർപ്പിക്കുക.'
+    },
+    url: 'https://welfarepension.lsgkerala.gov.in/',
+    secondaryLink: {
+      url: 'https://lsgkerala.gov.in/en/welfare_pension',
+      label: { en: 'LSGD pension scheme info', ml: 'LSGD പെൻഷൻ പദ്ധതി വിവരങ്ങൾ' }
+    },
+    keywords: ['pension', 'sevana', 'old age', 'widow', 'disability', 'unmarried', 'welfare', 'dbt', 'mustering', 'പെൻഷൻ', 'സേവന', 'വാർദ്ധക്യ', 'വിധവ', 'ഭിന്നശേഷി'],
+    docs: [
+      { key: 'aadhaar', en: 'Aadhaar Card (mandatory for DBT and annual biometric/life mustering)', ml: 'ആധാർ കാർഡ് (DBT-ക്കും വാർഷിക മസ്റ്ററിംഗിനും നിർബന്ധം)' },
+      { key: 'ageProof', en: 'Age proof (Birth Certificate, School Certificate, or Voter ID; 60+ years for Old Age Pension)', ml: 'പ്രായം തെളിയിക്കുന്ന രേഖ (ജനന സർട്ടിഫിക്കറ്റ്, സ്കൂൾ രേഖ അല്ലെങ്കിൽ വോട്ടർ ഐഡി; വാർദ്ധക്യ പെൻഷന് 60+)' },
+      { key: 'incomeCert', en: 'Income Certificate from Village Officer (showing annual family income within ₹1,00,000)', ml: 'വില്ലേജ് ഓഫീസറുടെ വരുമാന സർട്ടിഫിക്കറ്റ് (വാർഷിക കുടുംബ വരുമാനം ₹1,00,000-ന് താഴെ)' },
+      { key: 'bankPassbook', en: 'Bank Passbook copy (name, account number, IFSC for Direct Benefit Transfer)', ml: 'ബാങ്ക് പാസ്ബുക്ക് പകർപ്പ് (പേര്, അക്കൗണ്ട് നമ്പർ, IFSC — DBT-യ്ക്കായി)' },
+      { key: 'rationPhoto', en: 'Ration Card copy & Passport-size photograph', ml: 'റേഷൻ കാർഡ് പകർപ്പും പാസ്പോർട്ട് സൈസ് ഫോട്ടോയും' },
+      { key: 'schemeProof', en: 'Scheme-specific proof: Husband’s Death Certificate (Widow), Medical Board ≥40% Disability / UDID Card (Disability), or Village Officer unmarried certificate (50+ Unmarried Women)', ml: 'പദ്ധതി-നിർദ്ദിഷ്ട രേഖ: ഭർത്താവിന്റെ മരണ സർട്ടിഫിക്കറ്റ് (വിധവ), 40%+ ഭിന്നശേഷി മെഡിക്കൽ ബോർഡ് / UDID കാർഡ്, അല്ലെങ്കിൽ അവിവാഹിത സർട്ടിഫിക്കറ്റ്' }
+    ],
+    steps: {
+      en: [
+        'Review scheme eligibility and download forms from welfarepension.lsgkerala.gov.in (or collect a form at your Grama Panchayat / Municipality / Corporation).',
+        'Obtain an Income Certificate from the Village Officer and ensure your bank account is Aadhaar-seeded for DBT.',
+        'Submit the completed form and supporting documents to the Secretary of your local body or apply via an Akshaya centre.',
+        'Track application and payment status on welfarepension.lsgkerala.gov.in using your Aadhaar or application reference number.'
+      ],
+      ml: [
+        'welfarepension.lsgkerala.gov.in-ൽ നിന്ന് യോഗ്യത പരിശോധിക്കുകയും അപേക്ഷാ ഫോം ഡൗൺലോഡ് ചെയ്യുകയും ചെയ്യുക (അല്ലെങ്കിൽ പഞ്ചായത്ത്/മുനിസിപ്പാലിറ്റി/കോർപ്പറേഷനിൽ നിന്ന് വാങ്ങുക).',
+        'വില്ലേജ് ഓഫീസറിൽ നിന്ന് വരുമാന സർട്ടിഫിക്കറ്റ് വാങ്ങുകയും ബാങ്ക് അക്കൗണ്ട് ആധാറുമായി ലിങ്ക് ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുകയും ചെയ്യുക.',
+        'പൂരിപ്പിച്ച അപേക്ഷയും രേഖകളും തദ്ദേശസ്ഥാപന സെക്രട്ടറിക്ക് സമർപ്പിക്കുക അല്ലെങ്കിൽ അക്ഷയ കേന്ദ്രം വഴി അപേക്ഷിക്കുക.',
+        'ആധാർ നമ്പറോ റഫറൻസ് നമ്പറോ ഉപയോഗിച്ച് welfarepension.lsgkerala.gov.in-ൽ അപേക്ഷയുടെയും പെൻഷന്റെയും സ്ഥിതി അറിയുക.'
+      ]
+    },
+    feesTime: {
+      en: 'There is no government application fee at the Grama Panchayat, Municipality, or Corporation (Akshaya data-entry/scanning fees apply if applying via Akshaya). Approval time depends on local body verification and sanctioning.',
+      ml: 'പഞ്ചായത്ത്, മുനിസിപ്പാലിറ്റി, കോർപ്പറേഷൻ ഓഫീസുകളിൽ അപേക്ഷയ്ക്ക് സർക്കാർ ഫീസില്ല (അക്ഷയ വഴി അപേക്ഷിച്ചാൽ സേവന/സ്കാനിംഗ് നിരക്ക് ബാധകമാണ്). തദ്ദേശസ്ഥാപന പരിശോധനയ്ക്കും അനുമതിക്കും അനുസരിച്ചാണ് നടപടിസമയം.'
+    }
+  },
+  {
+    id: 'scholarships',
+    icon: 'bi-mortarboard',
+    tone: 'lime',
+    name: {
+      en: 'Scholarships (e-Grantz)',
+      ml: 'സ്കോളർഷിപ്പുകൾ (ഇ-ഗ്രാന്റ്സ്)'
+    },
+    short: {
+      en: 'Pre-matric and Post-matric educational grants for SC, ST, OEC & eligible OBC/EBC students.',
+      ml: 'SC, ST, OEC, അർഹരായ OBC/EBC വിദ്യാർത്ഥികൾക്കുള്ള പ്രീ-മെട്രിക്, പോസ്റ്റ്-മെട്രിക് സഹായം.'
+    },
+    what: {
+      en: 'Kerala’s e-Grantz portal (egrantz.kerala.gov.in) handles Pre-matric and Post-matric scholarships and fee concessions for SC, ST, OEC, and eligible OBC/SEBC/EBC students in recognised institutions. Other scholarships (like minority or national schemes) may use separate portals such as scholarships.gov.in.',
+      ml: 'അംഗീകൃത സ്ഥാപനങ്ങളിൽ പഠിക്കുന്ന SC, ST, OEC, അർഹരായ OBC/SEBC/EBC വിദ്യാർത്ഥികൾക്കുള്ള പ്രീ-മെട്രിക്, പോസ്റ്റ്-മെട്രിക് സ്കോളർഷിപ്പുകളും ഫീസ് ആനുകൂല്യങ്ങളും കേരള ഇ-ഗ്രാന്റ്സ് (egrantz.kerala.gov.in) വഴിയാണ്. മറ്റ് സ്കോളർഷിപ്പുകൾക്ക് വെവ്വേറെ പോർട്ടലുകളുണ്ടാകാം.'
+    },
+    who: {
+      en: 'Bonafide students admitted through merit/approved quotas in recognised Government, Aided, or approved Self-Financing institutions. SC/ST students generally have no income ceiling on e-Grantz, while OBC/EBC schemes have prescribed family income limits—always check the active notification.',
+      ml: 'അംഗീകൃത സർക്കാർ, എയ്ഡഡ്, അംഗീകൃത സ്വാശ്രയ സ്ഥാപനങ്ങളിൽ മെറിറ്റ്/അംഗീകൃത ക്വാട്ടയിൽ പ്രവേശനം നേടിയ വിദ്യാർത്ഥികൾ. SC/ST വിഭാഗങ്ങൾക്ക് പൊതുവെ വരുമാന പരിധിയില്ല; OBC/EBC വിഭാഗങ്ങൾക്ക് വാർഷിക വരുമാന പരിധി ബാധകമാണ് — നിലവിലെ വിജ്ഞാപനം പരിശോധിക്കുക.'
+    },
+    where: {
+      en: 'Apply online on egrantz.kerala.gov.in during the open notification window and coordinate with your school/college scholarship nodal officer for institutional verification.',
+      ml: 'വിജ്ഞാപന സമയത്ത് egrantz.kerala.gov.in-ൽ ഓൺലൈനായി അപേക്ഷിക്കുകയും സ്ഥാപനതല പരിശോധനയ്ക്കായി സ്കൂൾ/കോളേജ് ഓഫീസുമായി ബന്ധപ്പെടുകയും ചെയ്യുക.'
+    },
+    url: 'https://egrantz.kerala.gov.in/',
+    keywords: ['scholarship', 'egrantz', 'e-grantz', 'student', 'pre-matric', 'post-matric', 'fee concession', 'npci', 'sc', 'st', 'obc', 'oec', 'സ്കോളർഷിപ്പ്', 'ഇ-ഗ്രാന്റ്സ്', 'വിദ്യാർത്ഥി'],
+    docs: [
+      { key: 'aadhaarNpci', en: 'Aadhaar Card (bank account must be Aadhaar-seeded via NPCI for DBT)', ml: 'ആധാർ കാർഡ് (DBT-യ്ക്കായി ബാങ്ക് അക്കൗണ്ട് NPCI വഴി ആധാർ സീഡ് ചെയ്തിരിക്കണം)' },
+      { key: 'casteCert', en: 'Caste / Community Certificate (from e-District)', ml: 'ജാതി / സമുദായ സർട്ടിഫിക്കറ്റ് (e-District-ൽ നിന്ന്)' },
+      { key: 'incomeCert', en: 'Income Certificate from Village Officer (mandatory for OBC/EBC/SEBC categories)', ml: 'വില്ലേജ് ഓഫീസറുടെ വരുമാന സർട്ടിഫിക്കറ്റ് (OBC/EBC/SEBC വിഭാഗങ്ങൾക്ക് നിർബന്ധം)' },
+      { key: 'marksheets', en: 'Academic marksheets / certificates (SSLC, Plus Two, or previous qualifying exam)', ml: 'മാർക്ക് ലിസ്റ്റുകൾ / സർട്ടിഫിക്കറ്റുകൾ (SSLC, പ്ലസ് ടു അല്ലെങ്കിൽ മുൻ യോഗ്യതാ പരീക്ഷ)' },
+      { key: 'bankPassbook', en: 'Bank Passbook copy (student’s name, account number, IFSC clearly visible)', ml: 'ബാങ്ക് പാസ്ബുക്ക് പകർപ്പ് (വിദ്യാർത്ഥിയുടെ പേര്, അക്കൗണ്ട് നമ്പർ, IFSC വ്യക്തമായി)' },
+      { key: 'admissionMemo', en: 'Admission / Allotment Memo and fee receipt from your school or college', ml: 'സ്കൂൾ/കോളേജ് അഡ്മിഷൻ/അലോട്ട്മെന്റ് മെമ്മോയും ഫീസ് രസീതും' }
+    ],
+    steps: {
+      en: [
+        'Check the current scholarship notification and deadlines on egrantz.kerala.gov.in (or ask your school/college office).',
+        'Ensure your bank account is NPCI Aadhaar-mapped and obtain your Caste/Income certificates via e-District.',
+        'Register using Student Login on egrantz.kerala.gov.in, fill in course/allotment details, and upload required documents.',
+        'Submit the application printout/confirmation to your institution if required for online verification, and track approval on e-Grantz.'
+      ],
+      ml: [
+        'egrantz.kerala.gov.in-ൽ നിലവിലെ വിജ്ഞാപനവും അവസാന തീയതിയും പരിശോധിക്കുക (അല്ലെങ്കിൽ സ്കൂൾ/കോളേജ് ഓഫീസിൽ ചോദിക്കുക).',
+        'ബാങ്ക് അക്കൗണ്ട് NPCI ആധാർ മാപ്പ് ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുകയും e-District വഴി ജാതി/വരുമാന സർട്ടിഫിക്കറ്റുകൾ എടുക്കുകയും ചെയ്യുക.',
+        'egrantz.kerala.gov.in-ൽ Student Login വഴി രജിസ്റ്റർ ചെയ്ത് കോഴ്സ്/അലോട്ട്മെന്റ് വിവരങ്ങളും രേഖകളും അപ്‌ലോഡ് ചെയ്യുക.',
+        'സ്ഥാപനതല പരിശോധനയ്ക്കായി അപേക്ഷാ പ്രിന്റൗട്ട്/സ്ഥിരീകരണം കോളേജ്/സ്കൂൾ ഓഫീസിൽ നൽകുകയും പോർട്ടലിൽ സ്ഥിതി പരിശോധിക്കുകയും ചെയ്യുക.'
+      ]
+    },
+    feesTime: {
+      en: 'There is no government fee to apply on the e-Grantz portal. Approval and disbursement timelines depend on institutional verification, department sanction, and academic-year schedules.',
+      ml: 'ഇ-ഗ്രാന്റ്സ് പോർട്ടലിൽ അപേക്ഷിക്കാൻ സർക്കാർ ഫീസില്ല. സ്ഥാപനതല പരിശോധന, വകുപ്പിന്റെ അനുമതി, അക്കാദമിക് വർഷ ഷെഡ്യൂൾ എന്നിവയെ ആശ്രയിച്ചാണ് വിതരണ സമയം.'
+    }
+  },
+  {
+    id: 'farmer',
+    icon: 'bi-flower1',
+    tone: 'sky',
+    name: {
+      en: 'Farmer Welfare Schemes (KFWFB)',
+      ml: 'കർഷക ക്ഷേമ പദ്ധതികൾ (KFWFB)'
+    },
+    short: {
+      en: 'Kerala Farmers’ Welfare Fund Board membership, pension, and welfare support.',
+      ml: 'കേരള കർഷക ക്ഷേമനിധി ബോർഡ് അംഗത്വം, പെൻഷൻ, ക്ഷേമ സഹായങ്ങൾ.'
+    },
+    what: {
+      en: 'Membership, pension, and social-security welfare schemes managed by the Kerala Farmers’ Welfare Fund Board (kfwfb.kerala.gov.in). For crop subsidies, insurance, or PM-KISAN, contact your local Krishi Bhavan.',
+      ml: 'കേരള കർഷക ക്ഷേമനിധി ബോർഡ് (kfwfb.kerala.gov.in) നൽകുന്ന അംഗത്വം, പെൻഷൻ, സാമൂഹിക സുരക്ഷാ സഹായങ്ങൾ. വിള ഇൻഷുറൻസ്, സബ്സിഡി, PM-KISAN എന്നിവയ്ക്ക് പ്രാദേശിക കൃഷിഭവനുമായി ബന്ധപ്പെടുക.'
+    },
+    who: {
+      en: 'Farmers in Kerala (owner, licensee, or eligible lessee) whose main livelihood has been farming for at least 3 years, holding 5 cents to 15 acres (up to 7.5 acres for specified plantation crops), with annual family income below ₹5,00,000. Confirm full rules on KFWFB.',
+      ml: 'കുറഞ്ഞത് 3 വർഷമായി കൃഷി പ്രധാന ഉപജീവനമാർഗമായ കേരളത്തിലെ കർഷകർ; 5 സെന്റ് മുതൽ 15 ഏക്കർ വരെ ഭൂമിയും (ചില തോട്ടവിളകൾക്ക് 7.5 ഏക്കർ വരെ) വാർഷിക കുടുംബ വരുമാനം ₹5,00,000-ൽ താഴെയുമായിരിക്കണം. പൂർണ്ണ ചട്ടങ്ങൾ KFWFB-യിൽ പരിശോധിക്കുക.'
+    },
+    where: {
+      en: 'Register and check Board schemes on kfwfb.kerala.gov.in or apply with help from an Akshaya centre. For other agricultural schemes, visit your local Krishi Bhavan.',
+      ml: 'kfwfb.kerala.gov.in വഴി രജിസ്റ്റർ ചെയ്യുകയോ അക്ഷയ കേന്ദ്രത്തിന്റെ സഹായം തേടുകയോ ചെയ്യാം. മറ്റ് കാർഷിക പദ്ധതികൾക്ക് പ്രാദേശിക കൃഷിഭവൻ സന്ദർശിക്കുക.'
+    },
+    url: 'https://kfwfb.kerala.gov.in/',
+    keywords: ['farmer', 'farming', 'agriculture', 'kfwfb', 'krishi bhavan', 'land tax', 'pension', 'കർഷക', 'കൃഷി', 'കൃഷിഭവൻ', 'ക്ഷേമനിധി'],
+    docs: [
+      { key: 'aadhaarPhoto', en: 'Aadhaar Card & Passport-size photograph', ml: 'ആധാർ കാർഡും പാസ്പോർട്ട് സൈസ് ഫോട്ടോയും' },
+      { key: 'ageProof', en: 'Age proof (School Certificate, Birth Certificate, or valid Government ID showing date of birth)', ml: 'പ്രായം തെളിയിക്കുന്ന രേഖ (സ്കൂൾ സർട്ടിഫിക്കറ്റ്, ജനന സർട്ടിഫിക്കറ്റ് അല്ലെങ്കിൽ ജനനത്തീയതിയുള്ള സർക്കാർ ഐഡി)' },
+      { key: 'incomeCert', en: 'Annual Income Certificate from Village Officer (showing income below ₹5 lakh)', ml: 'വില്ലേജ് ഓഫീസറുടെ വാർഷിക വരുമാന സർട്ടിഫിക്കറ്റ് (വരുമാനം ₹5 ലക്ഷത്തിൽ താഴെ)' },
+      { key: 'landTax', en: 'Land ownership/tenancy documents & latest Land Tax Receipt', ml: 'ഭൂവുടമസ്ഥത/പാട്ട രേഖകളും ഏറ്റവും പുതിയ ഭൂനികുതി രസീതും' },
+      { key: 'agriOfficer', en: 'Certificate from an Allied Agricultural Officer confirming farming/allied activity + Farmer’s self-declaration', ml: 'കാർഷിക/അനുബന്ധ പ്രവർത്തനം സ്ഥിരീകരിക്കുന്ന അലൈഡ് അഗ്രികൾച്ചറൽ ഓഫീസറുടെ സർട്ടിഫിക്കറ്റും സ്വയം സാക്ഷ്യപത്രവും' },
+      { key: 'bankPassbook', en: 'Bank Passbook copy (scanned documents typically under 200 KB for online upload)', ml: 'ബാങ്ക് പാസ്ബുക്ക് പകർപ്പ് (ഓൺലൈൻ അപ്‌ലോഡിന് സ്കാൻ ചെയ്ത രേഖകൾ സാധാരണയായി 200 KB-യിൽ താഴെ)' }
+    ],
+    steps: {
+      en: [
+        'Confirm your eligibility (farming duration, land holding, and income limit) on kfwfb.kerala.gov.in.',
+        'Collect your Village Officer Income Certificate, Land Tax Receipt, Age Proof, and Agricultural Officer certificate.',
+        'Register online on the KFWFB portal (upload scanned PDFs/images within the 200 KB limit) or apply via an Akshaya centre.',
+        'Pay the one-time registration fee and keep your membership ID for regular contributions and scheme updates.'
+      ],
+      ml: [
+        'kfwfb.kerala.gov.in-ൽ യോഗ്യതാ നിബന്ധനകൾ (കൃഷിക്കാലം, ഭൂമിപരിധി, വരുമാന പരിധി) ഉറപ്പാക്കുക.',
+        'വരുമാന സർട്ടിഫിക്കറ്റ്, ഭൂനികുതി രസീത്, പ്രായരേഖ, അഗ്രികൾച്ചറൽ ഓഫീസർ സർട്ടിഫിക്കറ്റ് എന്നിവ ശേഖരിക്കുക.',
+        'KFWFB പോർട്ടലിൽ ഓൺലൈനായി രജിസ്റ്റർ ചെയ്യുക (200 KB പരിധിക്കുള്ളിൽ രേഖകൾ അപ്‌ലോഡ് ചെയ്യുക) അല്ലെങ്കിൽ അക്ഷയ കേന്ദ്രം വഴി അപേക്ഷിക്കുക.',
+        'ഒറ്റത്തവണ രജിസ്ട്രേഷൻ ഫീസ് അടച്ച് തുടർ വിവരങ്ങൾക്കായി അംഗത്വ ഐഡി സൂക്ഷിക്കുക.'
+      ]
+    },
+    feesTime: {
+      en: 'KFWFB membership includes a one-time registration fee of ₹100 plus monthly contributions as per Board rules (Akshaya service charges apply if assisted). Processing depends on Board/Krishi verification.',
+      ml: 'KFWFB അംഗത്വത്തിന് ₹100 ഒറ്റത്തവണ രജിസ്ട്രേഷൻ ഫീസും ബോർഡ് ചട്ടപ്രകാരമുള്ള മാസവിഹിതവുമുണ്ട് (അക്ഷയ വഴി സേവന നിരക്ക് ബാധകമാണ്). പരിശോധനയ്ക്ക് അനുസരിച്ചാണ് അംഗീകാര സമയം.'
+    }
+  }
+];
+
+const categories = [
+  {
+    id: 'certificates',
+    icon: 'bi-file-earmark-check',
+    tone: 'green',
+    name: {
+      en: 'Certificates & personal records',
+      ml: 'സർട്ടിഫിക്കറ്റുകളും വ്യക്തിഗത രേഖകളും'
+    },
+    description: {
+      en: 'Birth, residence, income and caste/community certificates.',
+      ml: 'ജനനം, താമസം, വരുമാനം, ജാതി/സമുദായ സർട്ടിഫിക്കറ്റുകൾ.'
+    },
+    keywords: ['certificate', 'certificates', 'records', 'income', 'caste', 'community', 'birth', 'residence', 'domicile', 'nativity', 'edistrict', 'ksmart', 'രേഖ', 'സർട്ടിഫിക്കറ്റ്', 'വരുമാന', 'ജാതി', 'ജനന', 'താമസ']
+  },
+  {
+    id: 'family',
+    icon: 'bi-basket2',
+    tone: 'blue',
+    name: {
+      en: 'Family & food support',
+      ml: 'കുടുംബവും ഭക്ഷ്യസഹായവും'
+    },
+    description: {
+      en: 'Ration card services for your household.',
+      ml: 'കുടുംബത്തിനുള്ള റേഷൻ കാർഡ് സേവനങ്ങൾ.'
+    },
+    keywords: ['family', 'food', 'ration', 'civil supplies', 'ecitizen', 'കുടുംബം', 'റേഷൻ', 'ഭക്ഷ്യ']
+  },
+  {
+    id: 'support',
+    icon: 'bi-heart-pulse',
+    tone: 'lime',
+    name: {
+      en: 'Pension & education support',
+      ml: 'പെൻഷനും വിദ്യാഭ്യാസ സഹായവും'
+    },
+    description: {
+      en: 'Kerala welfare pensions (Sevana) and student scholarships (e-Grantz).',
+      ml: 'കേരള ക്ഷേമ പെൻഷനുകളും (സേവന) വിദ്യാർത്ഥി സ്കോളർഷിപ്പുകളും (ഇ-ഗ്രാന്റ്സ്).'
+    },
+    keywords: ['support', 'pension', 'education', 'scholarship', 'sevana', 'egrantz', 'old age', 'widow', 'disability', 'പെൻഷൻ', 'സ്കോളർഷിപ്പ്', 'വിദ്യാർത്ഥി']
+  },
+  {
+    id: 'farming',
+    icon: 'bi-flower1',
+    tone: 'sky',
+    name: {
+      en: 'Farming & agriculture',
+      ml: 'കൃഷിയും കർഷക സഹായവും'
+    },
+    description: {
+      en: 'Kerala Farmers’ Welfare Fund Board (KFWFB) & agriculture support.',
+      ml: 'കേരള കർഷക ക്ഷേമനിധി ബോർഡും (KFWFB) കാർഷിക സഹായവും.'
+    },
+    keywords: ['farmer', 'farming', 'agriculture', 'kfwfb', 'krishi', 'കർഷക', 'കൃഷി']
+  }
+];
+
+const serviceCategory = {
+  income: 'certificates',
+  caste: 'certificates',
+  birth: 'certificates',
+  residence: 'certificates',
+  ration: 'family',
+  pension: 'support',
+  scholarships: 'support',
+  farmer: 'farming'
+};
+
+const officialHelplines = {
+  edistrict: {
+    name: 'Kerala e-District Helpdesk (KSITM)',
+    phone: '0471-2525444',
+    email: 'edistrict.ksitm@kerala.gov.in',
+    url: 'https://edistrict.kerala.gov.in/'
+  },
+  civilSupplies: {
+    name: 'Kerala Civil Supplies / Ration Card Helpdesk',
+    phone: '1967 / 1800-425-1550 / 0471-2322155',
+    url: 'https://ecitizen.civilsupplieskerala.gov.in/index.php/c_login'
+  },
+  ksmart: {
+    name: 'K-SMART (Kerala LSGD Unified Portal)',
+    url: 'https://ksmart.lsgkerala.gov.in/'
+  },
+  akshaya: {
+    name: 'Akshaya Kerala Centres',
+    url: 'https://akshaya.kerala.gov.in/'
+  }
+};

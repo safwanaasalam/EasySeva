@@ -1,14 +1,15 @@
 # EasySeva Team Guide (No Git Commands Needed)
 
-Each team member has **one dedicated file** inside `public/modules/` so nobody edits the same file or breaks someone else's work.
+Each module has **one dedicated file** inside `public/modules/` matching the **Easy Seva Project Progress** sheet so nobody edits the same file or breaks someone else's work.
 
-| Team Member | Your File (edit ONLY this file) | Mount Container(s) / Hooks |
-| --- | --- | --- |
-| **Alisha** | `public/modules/alisha-services.js` | `EasySeva.registerService(...)`, `EasySeva.onDetailRender(...)` |
-| **Diya** | `public/modules/diya-search.js` | `#module-search-filters`, `EasySeva.setSearchMatcher(...)` |
-| **Devika** | `public/modules/devika-eligibility.js` | `#module-eligibility-hub` |
-| **Aliya** | `public/modules/aliya-prephub.js` | `#module-prep-hub` |
-| **Hanna** | `public/modules/hanna-accessibility.js` | `#module-accessibility-bar`, `#module-help-hub` |
+| Team Member(s) | Module | Your File (edit ONLY this file) | Mount Container(s) / Hooks |
+| --- | --- | --- | --- |
+| **Alisha & Diya** | Expanded Services + Related Services Links | `public/modules/alisha-diya-services.js` | `EasySeva.registerService(...)`, `EasySeva.onDetailRender(...)` |
+| **Aliya** | Smart Search, Filters & Voice Search | `public/modules/aliya-search.js` | `#module-search-filters`, `EasySeva.setSearchMatcher(...)` |
+| **Devika** | Interactive Eligibility Checker & Multi-Service Estimator | `public/modules/devika-eligibility.js` | `#module-eligibility-hub` |
+| **Hanna** | Accessibility Suite, Read-Aloud & 14-District Help Hub | `public/modules/hanna-accessibility.js` | `#module-accessibility-bar`, `#module-help-hub`, `EasySeva.onDetailRender(...)` |
+
+*(Note: Niya and Safwana completed the core web platform, UI, bilingual framework, Kerala portal accuracy updates, Gemini-powered chatbot Worker, and GitHub Pages deployment.)*
 
 ## How to work on your part
 1. Open `https://github.com/safwanaasalam/EasySeva`.
