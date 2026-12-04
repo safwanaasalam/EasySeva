@@ -13,6 +13,11 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
   <script src="app.js" defer></script>
+  <script src="modules/alisha-services.js" defer></script>
+  <script src="modules/diya-search.js" defer></script>
+  <script src="modules/devika-eligibility.js" defer></script>
+  <script src="modules/aliya-prephub.js" defer></script>
+  <script src="modules/hanna-accessibility.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
@@ -39,6 +44,7 @@
   </header>
 
   <main id="main-content">
+    <div id="module-accessibility-bar"></div>
     <div class="overview-page" id="overview-page">
       <section class="hero-section" id="home">
         <div class="container hero-layout">
@@ -72,6 +78,7 @@
             <div><p class="eyebrow eyebrow-soft" data-i18n="categoryEyebrow">Start by choosing a category</p><h2 data-i18n="categoryTitle">What do you need help with?</h2><p class="section-intro" data-i18n="categoryIntro">Choose a group first. Then choose a service to see what to bring and where to apply.</p></div>
             <a class="text-link" href="#documents"><span data-i18n="docsLink">See common documents</span><i class="bi bi-arrow-up-right"></i></a>
           </div>
+          <div id="module-search-filters"></div>
           <div class="category-grid" id="category-grid"></div>
           <div class="search-results-panel" id="search-results" hidden>
             <h3 id="search-results-heading" data-i18n="searchResultsTitle">Choose the service you meant</h3>
@@ -98,6 +105,10 @@
           <div class="address-tip"><span class="tip-icon"><i class="bi bi-lightbulb-fill"></i></span><div><strong data-i18n="addressTipTitle">A quick note about address proof</strong><p data-i18n="addressTip">Different services accept different proof of address. Ask the office or scheme you are applying to which documents it accepts.</p></div></div>
         </div>
       </section>
+
+      <div id="module-eligibility-hub"></div>
+      <div id="module-prep-hub"></div>
+      <div id="module-help-hub"></div>
 
       <section class="section help-section" id="about">
         <div class="container help-layout">

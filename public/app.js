@@ -390,8 +390,12 @@ window.addEventListener('beforeprint',()=>document.body.classList.add('print-che
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-checklist-only'));
 let activeCategoryId=null;
 let activeSearchMatches=[];
+let customSearchMatcher=null;
+const detailRenderCallbacks=[];
+const languageCallbacks=[];
 const normalizeSearch=value=>String(value||'').trim().toLocaleLowerCase();
 function matchingServices(query){
+  if(typeof customSearchMatcher==='function')return customSearchMatcher(query,services);
   const q=normalizeSearch(query);
   if(!q)return [];
   return services.filter(s=>[
@@ -487,6 +491,7 @@ function renderServiceDetail(id){
   $$('[data-check]',detail).forEach(box=>box.addEventListener('change',()=>{const updated=checkedItems(id);updated[box.dataset.check]=box.checked;writeStore(`easyseva-checklist-${id}`,JSON.stringify(updated));}));
   $('[data-print]',detail).addEventListener('click',()=>{document.body.classList.add('print-checklist-only');window.print();setTimeout(()=>document.body.classList.remove('print-checklist-only'),500);});
   $('[data-download]',detail).addEventListener('click',()=>downloadChecklist(s,items));
+  detailRenderCallbacks.forEach(cb=>{try{cb(s,detail);}catch(e){console.error('Detail module hook error:',e);}});
 }
 function submitServiceSearch(query){
   const q=normalizeSearch(query);
@@ -517,6 +522,7 @@ function applyLanguage(){
   renderServices($('#service-search').value);
   renderDocuments();
   route();
+  languageCallbacks.forEach(cb=>{try{cb(lang);}catch(e){console.error('Language module hook error:',e);}});
 }
 function updateNav(routeName){
   const base=routeName.startsWith('service/')||routeName.startsWith('category/')?'services':routeName.split('/')[0]||'home';
@@ -849,6 +855,63 @@ $('#chatbot-suggestions').addEventListener('click', event => {
   if (button) chatbotSend(button.dataset.chatPrompt);
 });
 chatbotRefreshLanguage();
+
+window.EasySeva = {
+  services,
+  categories,
+  serviceCategory,
+  officialHelplines,
+  t,
+  uiText,
+  getLang: () => lang,
+  tr,
+  esc,
+  readStore,
+  writeStore,
+  checkedItems,
+  serviceCard,
+  renderServices,
+  renderSearchResults,
+  submitServiceSearch,
+  route,
+  registerCategory(category) {
+    if (!category || !category.id || categories.some(c => c.id === category.id)) return;
+    categories.push(category);
+    renderServices($('#service-search').value);
+  },
+  registerService(service, categoryId = 'certificates') {
+    if (!service || !service.id) return;
+    const idx = services.findIndex(s => s.id === service.id);
+    if (idx >= 0) services[idx] = service;
+    else services.push(service);
+    serviceCategory[service.id] = categoryId;
+    renderServices($('#service-search').value);
+    if (location.hash === `#service/${service.id}` || location.hash === `#category/${categoryId}`) route();
+  },
+  setSearchMatcher(fn) {
+    customSearchMatcher = typeof fn === 'function' ? fn : null;
+  },
+  onDetailRender(cb) {
+    if (typeof cb === 'function') {
+      detailRenderCallbacks.push(cb);
+      if (location.hash.startsWith('#service/')) {
+        const id = location.hash.slice('#service/'.length);
+        const s = services.find(item => item.id === id);
+        if (s) cb(s, $('#service-detail'));
+      }
+    }
+  },
+  onLanguageChange(cb) {
+    if (typeof cb === 'function') languageCallbacks.push(cb);
+  },
+  addStyles(id, cssText) {
+    if (document.getElementById(id)) return;
+    const style = document.createElement('style');
+    style.id = id;
+    style.textContent = cssText;
+    document.head.appendChild(style);
+  }
+};
 
 $('#current-year').textContent=new Date().getFullYear();
 applyLanguage();route();
