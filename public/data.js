@@ -1,6 +1,13 @@
-/* EasySeva — Bilingual Content, Services, Categories & Official Links */
+/*
+ * EasySeva — Bilingual Content, Services, Categories & Official Links
+ *
+ * This file keeps all text and Kerala service information separate from app.js
+ * so it is easy to read, update, and translate between English (en) and Malayalam (ml).
+ */
 
+// UI strings and Common Document Guide cards for English and Malayalam
 const translations = {
+  // English UI text
   en: {
     skip: 'Skip to content',
     brandTag: 'Kerala Public Services Guide',
@@ -88,6 +95,7 @@ const translations = {
     noteChecked: 'Your checked items are saved only in this browser.',
     serviceNotFoundTitle: 'Service not found',
     serviceNotFoundText: 'We could not find that service page. Please go back to the categories and choose a service.',
+    // Common Document Guide cards shown in the #documents section
     docs: [
       {
         name: 'Aadhaar',
@@ -126,6 +134,7 @@ const translations = {
       }
     ]
   },
+  // Malayalam UI text
   ml: {
     skip: 'ഉള്ളടക്കത്തിലേക്ക് പോകുക',
     brandTag: 'കേരള പൊതുസേവന വഴികാട്ടി',
@@ -213,6 +222,7 @@ const translations = {
     noteChecked: 'തിരഞ്ഞെടുത്തവ ഈ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കും.',
     serviceNotFoundTitle: 'സേവനം കണ്ടെത്തിയില്ല',
     serviceNotFoundText: 'ഈ സേവന പേജ് കണ്ടെത്താനായില്ല. വിഭാഗങ്ങളിലേക്ക് മടങ്ങി ഒരു സേവനം തിരഞ്ഞെടുക്കുക.',
+    // Common Document Guide cards shown in the #documents section
     docs: [
       {
         name: 'ആധാർ',
@@ -253,7 +263,9 @@ const translations = {
   }
 };
 
+// List of Kerala government services displayed on EasySeva
 const services = [
+  // 1. Income Certificate (Revenue / e-District)
   {
     id: 'income',
     icon: 'bi-cash-coin',
@@ -306,6 +318,7 @@ const services = [
       ml: 'സാധാരണ നടപടിസമയം: ഇ-ഡിസ്ട്രിക്ട് സിറ്റിസൺ ചാർട്ടർ പ്രകാരം 6 പ്രവൃത്തി ദിവസങ്ങൾ. സൂചനാ ചെലവ്: അക്ഷയ/പോർട്ടൽ വഴി ~₹15–₹28 (സർക്കാർ ഫീസ് + സ്കാനിംഗ്/സേവന നിരക്ക്; SC/ST വിഭാഗത്തിന് ~₹10–₹12 ഇളവ്). കൃത്യമായ ഫീസ് പോർട്ടലിൽ ഉറപ്പാക്കുക.'
     }
   },
+  // 2. Caste / Community Certificate (Revenue / e-District)
   {
     id: 'caste',
     icon: 'bi-people',
@@ -358,6 +371,7 @@ const services = [
       ml: 'സാധാരണ നടപടിസമയം: 3 മുതൽ 5 പ്രവൃത്തി ദിവസങ്ങൾ (കൂടുതൽ പരിശോധന വേണമെങ്കിൽ സമയം കൂടാം). സൂചനാ ചെലവ്: അക്ഷയ/പോർട്ടൽ വഴി ~₹25–₹28 (SC/ST വിഭാഗത്തിന് ~₹10–₹12). കൃത്യമായ ഫീസ് ഇ-ഡിസ്ട്രിക്ടിൽ ഉറപ്പാക്കുക.'
     }
   },
+  // 3. Birth Certificate (LSGD / K-SMART)
   {
     id: 'birth',
     icon: 'bi-file-earmark-person',
@@ -413,6 +427,7 @@ const services = [
       ml: 'ഡിജിറ്റൈസ് ചെയ്ത രേഖകൾക്കുള്ള Quick Certificate ഡൗൺലോഡ് ഓൺലൈനായി ഉടനടി സൗജന്യമായി ലഭിക്കും. അക്ഷയ കേന്ദ്രങ്ങളിൽ K-SMART സേവന നിരക്ക് സാധാരണയായി ₹40 ആണ് (പ്രിന്റിന് പേജിന് ~₹10). പുതിയ രജിസ്ട്രേഷനും തിരുത്തലിനും തദ്ദേശ രജിസ്ട്രാർ പരിശോധനാ സമയം ബാധകമാണ്.'
     }
   },
+  // 4. Residence Certificate (Revenue e-District & Local Body K-SMART)
   {
     id: 'residence',
     icon: 'bi-house-check',
@@ -468,6 +483,7 @@ const services = [
       ml: 'സാധാരണ e-District സമയം: 3 പ്രവൃത്തി ദിവസങ്ങൾ (പരമാവധി 5 ദിവസം). സൂചനാ അക്ഷയ ചെലവ്: e-District-ന് ~₹25–₹28 (SC/ST ~₹10–₹12), K-SMART സേവനത്തിന് ₹40. അടയ്ക്കുന്നതിന് മുമ്പ് പോർട്ടൽ ഫീസ് ഉറപ്പാക്കുക.'
     }
   },
+  // 5. Ration Card Services (Civil Supplies / e-Citizen)
   {
     id: 'ration',
     icon: 'bi-basket2',
@@ -524,6 +540,7 @@ const services = [
       ml: 'സേവനത്തിന്റെ തരം (പുതിയ കാർഡ്, മാറ്റം, ഡ്യൂപ്ലിക്കേറ്റ് കാർഡ്) അനുസരിച്ചും താലൂക്ക് സപ്ലൈ ഓഫീസ് പരിശോധന അനുസരിച്ചും ഫീസും സമയവും വ്യത്യാസപ്പെടാം. കൃത്യമായ നിരക്ക് ഇ-സിറ്റിസൺ പോർട്ടലിലോ അക്ഷയ കേന്ദ്രത്തിലോ ഉറപ്പാക്കുക.'
     }
   },
+  // 6. Pension Services (LSGD / Sevana Pension)
   {
     id: 'pension',
     icon: 'bi-person-hearts',
@@ -581,6 +598,7 @@ const services = [
       ml: 'പഞ്ചായത്ത്, മുനിസിപ്പാലിറ്റി, കോർപ്പറേഷൻ ഓഫീസുകളിൽ അപേക്ഷയ്ക്ക് സർക്കാർ ഫീസില്ല (അക്ഷയ വഴി അപേക്ഷിച്ചാൽ സേവന/സ്കാനിംഗ് നിരക്ക് ബാധകമാണ്). തദ്ദേശസ്ഥാപന പരിശോധനയ്ക്കും അനുമതിക്കും അനുസരിച്ചാണ് നടപടിസമയം.'
     }
   },
+  // 7. Scholarships (e-Grantz Kerala)
   {
     id: 'scholarships',
     icon: 'bi-mortarboard',
@@ -634,6 +652,7 @@ const services = [
       ml: 'ഇ-ഗ്രാന്റ്സ് പോർട്ടലിൽ അപേക്ഷിക്കാൻ സർക്കാർ ഫീസില്ല. സ്ഥാപനതല പരിശോധന, വകുപ്പിന്റെ അനുമതി, അക്കാദമിക് വർഷ ഷെഡ്യൂൾ എന്നിവയെ ആശ്രയിച്ചാണ് വിതരണ സമയം.'
     }
   },
+  // 8. Farmer Welfare Schemes (Kerala Farmers' Welfare Fund Board)
   {
     id: 'farmer',
     icon: 'bi-flower1',
@@ -689,6 +708,7 @@ const services = [
   }
 ];
 
+// Main service groups shown as category cards on the homepage
 const categories = [
   {
     id: 'certificates',
@@ -748,6 +768,7 @@ const categories = [
   }
 ];
 
+// Maps each service ID to its parent category ID
 const serviceCategory = {
   income: 'certificates',
   caste: 'certificates',
@@ -759,6 +780,7 @@ const serviceCategory = {
   farmer: 'farming'
 };
 
+// Official Kerala helpdesk phone numbers, emails, and portal URLs
 const officialHelplines = {
   edistrict: {
     name: 'Kerala e-District Helpdesk (KSITM)',

@@ -1,7 +1,10 @@
 // EasySeva — Main Application Logic, Routing, Search & Chatbot
+// Reads static guide data from data.js (translations, services, categories, officialHelplines).
 
+// Fallback in-memory map used if browser localStorage is blocked
 const memoryStore = new Map();
 
+// Read a saved value from localStorage safely
 function readStore(key) {
   try {
     return window.localStorage.getItem(key);
@@ -10,6 +13,7 @@ function readStore(key) {
   }
 }
 
+// Save a value to localStorage safely (and mirror in memory)
 function writeStore(key, value) {
   memoryStore.set(key, String(value));
   try {
@@ -19,17 +23,21 @@ function writeStore(key, value) {
   }
 }
 
+// Current app state
 let lang = readStore('easyseva-language') === 'ml' ? 'ml' : 'en';
 let activeCategoryId = null;
 let activeSearchMatches = [];
 let customSearchMatcher = null;
 
+// Callbacks registered by teammate modules in public/modules/
 const detailRenderCallbacks = [];
 const languageCallbacks = [];
 
+// Short DOM query helpers
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+// Escape HTML special characters before inserting text into template strings
 function esc(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -79,6 +87,7 @@ const uiText = {
   }
 };
 
+// Look up a translated string for the active language, falling back to English
 function tr(key) {
   return uiText[lang]?.[key] ?? translations[lang][key] ?? uiText.en[key] ?? translations.en[key] ?? key;
 }
@@ -90,6 +99,7 @@ const navLabels = {
 
 // Document Guide & Checklists
 
+// Render the Common Document Guide cards on the home page
 function renderDocuments() {
   const grid = $('#document-grid');
   if (!grid) return;
@@ -108,6 +118,7 @@ function renderDocuments() {
   `).join('');
 }
 
+// Load saved checkbox state for a specific service
 function checkedItems(id) {
   try {
     return JSON.parse(readStore(`easyseva-checklist-${id}`) || '{}');
@@ -116,6 +127,7 @@ function checkedItems(id) {
   }
 }
 
+// Create and download a plain-text checklist file (.txt) for offline use
 function downloadChecklist(service, items) {
   const chosen = checkedItems(service.id);
   const lines = [
@@ -146,10 +158,12 @@ function downloadChecklist(service, items) {
 
 // Search & Category Discovery
 
+// Clean up search text before matching
 function normalizeSearch(value) {
   return String(value || '').trim().toLocaleLowerCase();
 }
 
+// Return all services matching the query (or use a custom matcher from a module)
 function matchingServices(query) {
   if (typeof customSearchMatcher === 'function') {
     return customSearchMatcher(query, services);
@@ -165,6 +179,7 @@ function matchingServices(query) {
   ].join(' ').toLocaleLowerCase().includes(q));
 }
 
+// Build HTML for one category card on the Services section
 function categoryCard(category) {
   const selected = activeCategoryId === category.id;
   const count = services.filter(s => serviceCategory[s.id] === category.id).length;
@@ -184,6 +199,7 @@ function categoryCard(category) {
   `;
 }
 
+// Render all category cards into #category-grid
 function renderCategories() {
   const grid = $('#category-grid');
   if (grid) {
@@ -191,6 +207,7 @@ function renderCategories() {
   }
 }
 
+// Build HTML for one clickable service card
 function serviceCard(service) {
   const title = service.name[lang];
   const summary = service.short[lang];
@@ -209,6 +226,7 @@ function serviceCard(service) {
   `;
 }
 
+// Show live dropdown suggestions under the search bar while typing
 function renderSearchSuggestions(query = '') {
   const box = $('#search-suggestions');
   if (!box) return;
@@ -266,6 +284,7 @@ function handleSearchInput(query) {
   renderServices(query);
 }
 
+// Show services belonging to the selected category
 function renderCategoryServices(id) {
   const category = categories.find(item => item.id === id);
   const panel = $('#category-service-panel');
@@ -297,6 +316,7 @@ function renderSearchResults(matches) {
   panel.hidden = false;
 }
 
+// Handle search form submit: open single match directly, or show list / category / empty state
 function submitServiceSearch(query) {
   const q = normalizeSearch(query);
   if (!q) {
@@ -344,6 +364,7 @@ function submitServiceSearch(query) {
 
 // Service Detail View
 
+// Render the full guidance page for a single service and bind checklist/print/download buttons
 function renderServiceDetail(id) {
   const service = services.find(item => item.id === id);
   const detail = $('#service-detail');
@@ -502,6 +523,7 @@ function renderServiceDetail(id) {
 
 // Language & Routing
 
+// Update page text, navigation labels, documents, and current view when language changes
 function applyLanguage() {
   if ($('#chatbot-panel')) chatbotRefreshLanguage();
 
@@ -548,6 +570,7 @@ function updateNav(routeName) {
   });
 }
 
+// Read the URL hash (#home, #category/..., #service/...) and show the matching view
 function route() {
   const routeName = location.hash.slice(1) || 'home';
   const detailRoute = routeName.startsWith('service/');
@@ -700,6 +723,7 @@ const chatbotText = {
   }
 };
 
+// Convert plain https:// URLs in assistant messages into safe clickable links
 function appendTextWithLinks(container, text) {
   const urlPattern = /(https?:\/\/[^\s<>()]+[^\s<>().,;:!?"')])/g;
   let lastIndex = 0;
@@ -724,6 +748,7 @@ function appendTextWithLinks(container, text) {
   }
 }
 
+// Append a user or assistant message bubble to the chat log
 function chatbotAddMessage(message, sender, link) {
   const messages = $('#chatbot-messages');
   const bubble = document.createElement('div');
@@ -747,6 +772,7 @@ function chatbotAddMessage(message, sender, link) {
   messages.scrollTop = messages.scrollHeight;
 }
 
+// Find the closest matching service for a user's question by counting keyword hits
 function chatbotFindService(question) {
   const q = question.toLocaleLowerCase();
   let best = null;
@@ -774,6 +800,7 @@ function chatbotFindService(question) {
   return best;
 }
 
+// Built-in rule-based responder used when the Worker is offline or unavailable
 function chatbotAnswer(question) {
   const copy = chatbotText[lang];
   const q = question.toLocaleLowerCase();
@@ -860,9 +887,11 @@ $('#chatbot-close').addEventListener('click', () => {
   $('#chatbot-launcher').focus();
 });
 
+// Cloudflare Worker URL that calls Gemini using the server-side API key
 const CHATBOT_ENDPOINT = 'https://easyseva-chatbot.easyseva-chatbot.workers.dev';
 const chatbotHistory = [];
 
+// Send a question to the Gemini Worker with matching service context, or fall back locally
 async function chatbotSend(question) {
   const clean = question.trim();
   if (!clean) return;
